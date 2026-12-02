@@ -1,14 +1,15 @@
-# PS5 Payloads — Watched Payloads Documentation
+# Enyutech Curated Payloads — Watched Payloads Documentation
 
 > **Auto-generated file:** Maintained automatically by `scripts/sync_payloads.py` and `.github/workflows/sync.yml`.
 > Stays strictly in sync with [`sources.json`](./sources.json) and [`payloads.json`](./payloads.json) whenever upstream releases update or watched sources change.
 
-**Total Watched Payloads:** 17
+**Total Watched Payloads:** 18
 
 ## Summary Table
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **ps5upload** | `v13.0.19` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-02` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.0.19.elf) |
 | **kstuff-ng** | `v1.02` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-02` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.02.elf) |
 | **PS5 Medic** | `v0.6.3` | System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5 | `2026-12-01` | [Source](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf) |
 | **RecompStore** | `v3.0.0` | Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools | `2026-11-30` | [Source](https://github.com/elripalda/RecompStore/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/recompstore_v3.0.0.elf) |
@@ -150,6 +151,20 @@ Lets you sideload system libraries into PS5 games
 - **Upstream Release Asset:** https://github.com/BestPig/BackPork/releases/download/0.1/ps5-backpork.elf
 
 ### Networking & Servers
+
+#### ps5upload (`v13.0.19`)
+
+Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)
+
+- **Payload ID:** `ps5upload`
+- **Author:** `phantomptr`
+- **Version:** `v13.0.19`
+- **Last Updated:** `2026-12-02`
+- **Mirrored Filename:** `ps5upload_v13.0.19.elf`
+- **SHA-256 Checksum:** `8d36bc44c8c3b2306f7fea18c3ff2ef8579d1dfe2ed907cf134cac63b27ca7e4`
+- **Source Repository:** https://github.com/phantomptr/ps5upload/releases
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.0.19.elf
+- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.0.19/ps5upload-13.0.19.elf
 
 #### Tailscale (`v0.7.5`)
 
