@@ -1,0 +1,118 @@
+# PS5 Payloads Mirror
+
+Automated custom repository and binary mirror for [PS5 Payload Manager (`pldmgr`)](https://github.com/itsPLK/ps5-payload-manager).
+
+Every **3 hours** (matching `pldmgr`'s built-in 3-hour refresh cycle), GitHub Actions polls every upstream repository configured in [`sources.json`](./sources.json), downloads/extracts updated `.elf` and `.bin` payloads (including from `.zip` / `.tar.gz` archives), computes SHA-256 checksums, mirrors the binaries to a rolling GitHub Release (`payloads-mirror`), and publishes `payloads.json` to **GitHub Pages**.
+
+---
+
+## Mirrored Payloads
+
+> Full per-payload details (IDs, authors, filenames, SHA-256 checksums, and upstream asset URLs) are automatically maintained in [`PAYLOADS.md`](./PAYLOADS.md).
+
+<!-- PAYLOADS_START -->
+| Payload | Version | Description | Last Updated | Source | Direct Download |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **kstuff-ng** | `v1.02` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-02` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/EchoStretch/kstuff-ng/releases/download/v1.02/kstuff.elf) |
+| **PS5 Medic** | `v0.6.3` | System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5 | `2026-12-01` | [Source](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Download `.elf`](https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.6.3/ps5medic-launcher.elf) |
+| **RecompStore** | `v3.0.0` | Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools | `2026-11-30` | [Source](https://github.com/elripalda/RecompStore/releases) | [Download `.elf`](https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf) |
+| **PS5SX2 Installer** | `vk-285-355` | Installer and auto-updater payload for PS5SX2 (native Vulkan PCSX2 port for PS5) | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf) |
+| **PS5SX2 Helper** | `vk-285-355` | Runtime helper payload for PS5SX2 (native Vulkan PCSX2 port); pair with PS5SX2 Installer in Autoload | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SXHelper.elf) |
+| **PrefBar** | `v0.3.1` | On-screen performance overlay: FPS, CPU/GPU usage, temperatures, fan speed, and memory | `2026-11-24` | [Source](https://github.com/X1NONs/PrefBar/releases) | [Download `.elf`](https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf) |
+| **PS5 Backup Center** | `v3.2.0` | Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser | `2026-11-20` | [Source](https://github.com/consolecenterstudio/ps5-backup-center/releases) | [Download `.elf`](https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/ps5-backup-center-3.2.0-engine.elf) |
+| **Tailscale** | `v0.7.5` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-11-19` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf) |
+| **elfldr** | `v0.28` | An ELF loader for jailbroken PS5s that accepts payloads on port 9021 | `2026-11-19` | [Source](https://github.com/ps5-payload-dev/elfldr/releases) | [Download `.elf`](https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf) |
+| **ShadowMountPlus** | `1.7beta12` | Automated background auto-mounter for PS5 game backups from internal or external storage | `2026-11-08` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download `.elf`](https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/shadowmountplus.elf) |
+| **PS5 Thermal Doctor** | `v0.2.3` | Background cooling health monitor comparing fan speed, temperature, and power against console baseline | `2026-11-07` | [Source](https://github.com/Jlozde/PS5-Thermal-Doctor/releases) | [Download `.elf`](https://github.com/Jlozde/PS5-Thermal-Doctor/releases/download/v0.2.3/ps5-thermal-doctor.elf) |
+| **PS5 Themes (Stop)** | `v1.80` | Cleanly stops the PS5 Themes overlay daemon and restores the stock PS5 home screen | `2026-10-30` | [Source](https://github.com/Blaze414/ps5-theme/releases) | [Download `.elf`](https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme-stop.elf) |
+| **PS5 Themes** | `v1.80` | Custom read-only home-screen themes (backgrounds, icons, sounds, fonts, and home music) with web UI | `2026-10-30` | [Source](https://github.com/Blaze414/ps5-theme/releases) | [Download `.elf`](https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme.elf) |
+| **PS5 Discord RPC** | `v2` | Console-native Discord Rich Presence & Voice Chat daemon with web dashboard (port 6767) | `2026-10-24` | [Source](https://github.com/itsthepoopooman/ps5-discord-rpc/releases) | [Download `.elf`](https://github.com/itsthepoopooman/ps5-discord-rpc/releases/download/v2/discord_rpc.elf) |
+| **nanoDNS** | `0.4` | Local DNS proxy server for PS5 | `2026-09-20` | [Source](https://github.com/drakmor/nanoDNS/releases) | [Download `.elf`](https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf) |
+| **ps5-linux-loader** | `v2.5` | Linux payload implementing HV exploits to run a custom bootloader | `2026-09-05` | [Source](https://github.com/ps5-linux/ps5-linux-loader/releases) | [Download `.elf`](https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf) |
+| **BackPork** | `0.1` | Lets you sideload system libraries into PS5 games | `2026-04-30` | [Source](https://github.com/BestPig/BackPork/releases) | [Download `.elf`](https://github.com/BestPig/BackPork/releases/download/0.1/ps5-backpork.elf) |
+<!-- PAYLOADS_END -->
+
+---
+
+## One-Time GitHub Setup
+
+1. **Create a public GitHub repository** (e.g. `enyutech/ps5-payload-repo`) and push this project:
+   ```bash
+   git remote add origin git@github.com:enyutech/ps5-payload-repo.git
+   git add .
+   git commit -m "Initial PS5 payload mirror setup"
+   git push -u origin main
+   ```
+2. **Enable GitHub Pages via GitHub Actions:**
+   - Open your repo on GitHub → **Settings → Pages**.
+   - Under **Build and deployment → Source**, select **GitHub Actions**.
+3. **Add to PS5 Payload Manager (`pldmgr`):**
+   - Once the initial workflow finishes (~30 seconds), your catalog is live at:
+     ```text
+     https://enyutech.github.io/ps5-payload-repo/payloads.json
+     ```
+   - On your PS5 (or `http://<PS5-IP>:8084`), open **Settings → Manage Sources → Add Source**, paste that URL, and click **Add**.
+
+> **Note on GitHub Cron Inactivity:** GitHub automatically pauses scheduled workflows if a repository has zero activity for 60 consecutive days. Any upstream payload update (or clicking **Run workflow** in the **Actions** tab) resets the timer.
+
+---
+
+## Adding & Managing Upstream Payload Sources
+
+Edit [`sources.json`](./sources.json) directly (see [`sources.example.json`](./sources.example.json) for all supported options) or use the zero-dependency CLI helper:
+
+```bash
+# Add a standard GitHub or Forgejo/Gitea repository
+python3 scripts/manage_sources.py add https://github.com/ps5-payload-dev/elfldr --category "Loaders"
+
+# Add a pre-release .bin payload (like etaHEN)
+python3 scripts/manage_sources.py add https://github.com/etaHEN/etaHEN \
+  --name "etaHEN" \
+  --category "System & Jailbreak" \
+  --preferred-ext .bin \
+  --include-prereleases
+
+# Add a release packaged inside a .zip file
+python3 scripts/manage_sources.py add https://github.com/owner/some-payload \
+  --extract-file "payload.elf"
+
+# Add a direct .elf URL (not hosted on GitHub Releases)
+python3 scripts/manage_sources.py add https://example.com/payload.elf --direct
+
+# List or validate configured sources
+python3 scripts/manage_sources.py list
+python3 scripts/manage_sources.py validate
+```
+
+### Supported `sources.json` Item Fields
+
+| Field | Required | Description |
+| :--- | :--- | :--- |
+| `id` | Auto | Permanent `[a-z0-9._-]` slot ID. Keep unchanged once published so PS5 Favorites & Autoload stay linked. |
+| `name` | Auto | Display name shown in Payload Manager. |
+| `source` | Yes* | GitHub or Forgejo/Gitea repo URL (`https://github.com/owner/repo`). |
+| `direct_url` | Yes* | Direct `.elf` / `.bin` / `.zip` URL when not using Git releases (*either `source` or `direct_url` is required). |
+| `category` | No | Category badge in Payload Manager (defaults to `"Uncategorized"`). |
+| `description` | No | Custom description (auto-populated from GitHub repo description if omitted). |
+| `asset_pattern` | No | Case-insensitive regex to select a specific release asset filename. |
+| `extract_file` | No | Filename, glob, or regex to extract from `.zip` / `.tar.gz` release archives (single-ELF archives auto-extract). |
+| `preferred_ext` | No | `".elf"` (default) or `".bin"`. |
+| `include_prereleases` | No | Set `true` to track pre-releases even when stable releases exist (repos with *only* pre-releases auto-fallback). |
+| `tag` | No | Pin to a specific rolling release tag (e.g. `"nightly"`). |
+
+---
+
+## Local Testing
+
+No third-party Python packages are required (Python 3.10+ standard library only):
+
+```bash
+# Run schema, ID-slug, asset-scoring, and archive-extraction unit tests
+python3 -m unittest discover -s tests -v
+
+# Test syncing locally (using upstream direct URLs before pushing to GitHub)
+python3 scripts/sync_payloads.py --direct-urls
+
+# Build static GitHub Pages preview in ./site
+python3 scripts/sync_payloads.py --build-site-only
+```

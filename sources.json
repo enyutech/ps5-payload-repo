@@ -1,0 +1,143 @@
+{
+  "catalog_name": "PS5 Payloads",
+  "release_tag": "payloads-mirror",
+  "sources": [
+    {
+      "id": "kstuff-ng",
+      "name": "kstuff-ng",
+      "source": "https://github.com/EchoStretch/kstuff-ng",
+      "category": "System & Jailbreak",
+      "asset_pattern": "^kstuff\\.elf$",
+      "description": "Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60)"
+    },
+    {
+      "id": "elfldr",
+      "name": "elfldr",
+      "source": "https://github.com/ps5-payload-dev/elfldr",
+      "category": "Loaders",
+      "asset_pattern": "^elfldr.*\\.elf$",
+      "description": "An ELF loader for jailbroken PS5s that accepts payloads on port 9021"
+    },
+    {
+      "id": "ps5-linux-loader",
+      "name": "ps5-linux-loader",
+      "source": "https://github.com/ps5-linux/ps5-linux-loader",
+      "category": "Loaders",
+      "asset_pattern": "^ps5-linux-loader.*\\.elf$",
+      "description": "Linux payload implementing HV exploits to run a custom bootloader"
+    },
+    {
+      "id": "shadowmountplus",
+      "name": "ShadowMountPlus",
+      "source": "https://github.com/drakmor/ShadowMountPlus",
+      "category": "Games",
+      "asset_pattern": "^shadowmountplus\\.elf$",
+      "include_prereleases": true,
+      "description": "Automated background auto-mounter for PS5 game backups from internal or external storage"
+    },
+    {
+      "id": "recompstore",
+      "name": "RecompStore",
+      "source": "https://github.com/elripalda/RecompStore",
+      "category": "Games",
+      "asset_pattern": "^RecompStore-Installer\\.elf$",
+      "description": "Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools"
+    },
+    {
+      "id": "backpork",
+      "name": "BackPork",
+      "source": "https://github.com/BestPig/BackPork",
+      "category": "Games",
+      "asset_pattern": ".*backpork.*\\.elf$",
+      "description": "Lets you sideload system libraries into PS5 games"
+    },
+    {
+      "id": "ps5sx2-helper",
+      "name": "PS5SX2 Helper",
+      "source": "https://github.com/Swordpdf/PS5SX2",
+      "category": "Games",
+      "asset_pattern": "^PS5SXHelper\\.elf$",
+      "description": "Runtime helper payload for PS5SX2 (native Vulkan PCSX2 port); pair with PS5SX2 Installer in Autoload"
+    },
+    {
+      "id": "ps5sx2-installer",
+      "name": "PS5SX2 Installer",
+      "source": "https://github.com/Swordpdf/PS5SX2",
+      "category": "Games",
+      "asset_pattern": "^PS5SX2Installer\\.elf$",
+      "description": "Installer and auto-updater payload for PS5SX2 (native Vulkan PCSX2 port for PS5)"
+    },
+    {
+      "id": "ps5-tailscale",
+      "name": "Tailscale",
+      "source": "https://github.com/holdmysocks/ps5-tailscale",
+      "category": "Networking & Servers",
+      "asset_pattern": "^tailscale.*\\.elf$",
+      "description": "Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine"
+    },
+    {
+      "id": "nanodns",
+      "name": "nanoDNS",
+      "source": "https://github.com/drakmor/nanoDNS",
+      "category": "Networking & Servers",
+      "asset_pattern": "^nanodns\\.elf$",
+      "description": "Local DNS proxy server for PS5"
+    },
+    {
+      "id": "ps5-discord-rpc",
+      "name": "PS5 Discord RPC",
+      "source": "https://github.com/itsthepoopooman/ps5-discord-rpc",
+      "category": "Networking & Servers",
+      "asset_pattern": "^discord_rpc.*\\.elf$",
+      "description": "Console-native Discord Rich Presence & Voice Chat daemon with web dashboard (port 6767)"
+    },
+    {
+      "id": "ps5-backup-center",
+      "name": "PS5 Backup Center",
+      "source": "https://github.com/consolecenterstudio/ps5-backup-center",
+      "category": "Files & Saves",
+      "asset_pattern": "^ps5-backup-center.*\\.elf$",
+      "description": "Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser"
+    },
+    {
+      "id": "prefbar",
+      "name": "PrefBar",
+      "source": "https://github.com/X1NONs/PrefBar",
+      "category": "Monitoring & Debugging",
+      "asset_pattern": "^prefbar.*\\.elf$",
+      "description": "On-screen performance overlay: FPS, CPU/GPU usage, temperatures, fan speed, and memory"
+    },
+    {
+      "id": "ps5-medic",
+      "name": "PS5 Medic",
+      "source": "https://github.com/strongt1me/ps5-medic-ui-tool",
+      "category": "Monitoring & Debugging",
+      "asset_pattern": "^ps5medic.*\\.elf$",
+      "description": "System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5"
+    },
+    {
+      "id": "ps5-thermal-doctor",
+      "name": "PS5 Thermal Doctor",
+      "source": "https://github.com/Jlozde/PS5-Thermal-Doctor",
+      "category": "Monitoring & Debugging",
+      "asset_pattern": "^ps5-thermal-doctor.*\\.elf$",
+      "description": "Background cooling health monitor comparing fan speed, temperature, and power against console baseline"
+    },
+    {
+      "id": "ps5-theme",
+      "name": "PS5 Themes",
+      "source": "https://github.com/Blaze414/ps5-theme",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^ps5-theme\\.elf$",
+      "description": "Custom read-only home-screen themes (backgrounds, icons, sounds, fonts, and home music) with web UI"
+    },
+    {
+      "id": "ps5-theme-stop",
+      "name": "PS5 Themes (Stop)",
+      "source": "https://github.com/Blaze414/ps5-theme",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^ps5-theme-stop\\.elf$",
+      "description": "Cleanly stops the PS5 Themes overlay daemon and restores the stock PS5 home screen"
+    }
+  ]
+}

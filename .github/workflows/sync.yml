@@ -1,0 +1,124 @@
+name: Sync PS5 Payloads Mirror
+
+on:
+  schedule:
+    # Poll upstream repositories every 3 hours (matches pldmgr's 10,800s refresh interval)
+    - cron: '0 */3 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'sources.json'
+      - 'icons.json'
+      - 'details/**'
+      - 'scripts/**'
+      - '.github/workflows/sync.yml'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Force re-download and re-hash all configured payloads'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ps5-payloads-mirror-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.decide.outputs.should_deploy }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests & validate sources
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/manage_sources.py validate
+
+      - name: Poll upstream releases & build catalog
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.force_refresh }}" = "true" ]; then
+            EXTRA_ARGS="--force"
+          fi
+          python3 scripts/sync_payloads.py $EXTRA_ARGS
+
+      - name: Upload updated binaries to rolling GitHub Release
+        if: steps.sync.outputs.staged_count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.sync.outputs.release_tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" \
+              --title "PS5 Payloads Mirror" \
+              --notes "Automated rolling mirror of PS5 payload binaries for PS5 Payload Manager (pldmgr)."
+
+          if [ -d "dist/payloads" ] && [ "$(ls -A dist/payloads)" ]; then
+            gh release upload "$TAG" dist/payloads/* --clobber
+          fi
+
+      - name: Commit updated catalog metadata & documentation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add payloads.json payloads_v2.json icons.json README.md PAYLOADS.md
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(catalog): auto-sync upstream payloads and docs"
+            git push
+          else
+            echo "No catalog or documentation changes to commit."
+          fi
+
+      - name: Prune superseded release binaries
+        if: steps.sync.outputs.staged_count != '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/sync_payloads.py --prune-release
+
+      - name: Check whether GitHub Pages needs deployment
+        id: decide
+        run: |
+          if [ "${{ steps.sync.outputs.changed }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: steps.decide.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.sync.outputs.site_dir }}
+
+  deploy-pages:
+    needs: sync
+    if: needs.sync.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy catalog to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
