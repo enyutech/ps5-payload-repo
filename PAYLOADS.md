@@ -9,23 +9,23 @@
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **kstuff-ng** | `v1.02` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-02` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/EchoStretch/kstuff-ng/releases/download/v1.02/kstuff.elf) |
-| **PS5 Medic** | `v0.6.3` | System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5 | `2026-12-01` | [Source](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Download `.elf`](https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.6.3/ps5medic-launcher.elf) |
-| **RecompStore** | `v3.0.0` | Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools | `2026-11-30` | [Source](https://github.com/elripalda/RecompStore/releases) | [Download `.elf`](https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf) |
-| **PS5SX2 Installer** | `vk-285-355` | Installer and auto-updater payload for PS5SX2 (native Vulkan PCSX2 port for PS5) | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf) |
-| **PS5SX2 Helper** | `vk-285-355` | Runtime helper payload for PS5SX2 (native Vulkan PCSX2 port); pair with PS5SX2 Installer in Autoload | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SXHelper.elf) |
-| **PrefBar** | `v0.3.1` | On-screen performance overlay: FPS, CPU/GPU usage, temperatures, fan speed, and memory | `2026-11-24` | [Source](https://github.com/X1NONs/PrefBar/releases) | [Download `.elf`](https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf) |
-| **PS5 Backup Center** | `v3.2.0` | Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser | `2026-11-20` | [Source](https://github.com/consolecenterstudio/ps5-backup-center/releases) | [Download `.elf`](https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/ps5-backup-center-3.2.0-engine.elf) |
-| **Tailscale** | `v0.7.5` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-11-19` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf) |
-| **elfldr** | `v0.28` | An ELF loader for jailbroken PS5s that accepts payloads on port 9021 | `2026-11-19` | [Source](https://github.com/ps5-payload-dev/elfldr/releases) | [Download `.elf`](https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf) |
-| **ShadowMountPlus** | `1.7beta12` | Automated background auto-mounter for PS5 game backups from internal or external storage | `2026-11-08` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download `.elf`](https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/shadowmountplus.elf) |
-| **PS5 Thermal Doctor** | `v0.2.3` | Background cooling health monitor comparing fan speed, temperature, and power against console baseline | `2026-11-07` | [Source](https://github.com/Jlozde/PS5-Thermal-Doctor/releases) | [Download `.elf`](https://github.com/Jlozde/PS5-Thermal-Doctor/releases/download/v0.2.3/ps5-thermal-doctor.elf) |
-| **PS5 Themes (Stop)** | `v1.80` | Cleanly stops the PS5 Themes overlay daemon and restores the stock PS5 home screen | `2026-10-30` | [Source](https://github.com/Blaze414/ps5-theme/releases) | [Download `.elf`](https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme-stop.elf) |
-| **PS5 Themes** | `v1.80` | Custom read-only home-screen themes (backgrounds, icons, sounds, fonts, and home music) with web UI | `2026-10-30` | [Source](https://github.com/Blaze414/ps5-theme/releases) | [Download `.elf`](https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme.elf) |
-| **PS5 Discord RPC** | `v2` | Console-native Discord Rich Presence & Voice Chat daemon with web dashboard (port 6767) | `2026-10-24` | [Source](https://github.com/itsthepoopooman/ps5-discord-rpc/releases) | [Download `.elf`](https://github.com/itsthepoopooman/ps5-discord-rpc/releases/download/v2/discord_rpc.elf) |
-| **nanoDNS** | `0.4` | Local DNS proxy server for PS5 | `2026-09-20` | [Source](https://github.com/drakmor/nanoDNS/releases) | [Download `.elf`](https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf) |
-| **ps5-linux-loader** | `v2.5` | Linux payload implementing HV exploits to run a custom bootloader | `2026-09-05` | [Source](https://github.com/ps5-linux/ps5-linux-loader/releases) | [Download `.elf`](https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf) |
-| **BackPork** | `0.1` | Lets you sideload system libraries into PS5 games | `2026-04-30` | [Source](https://github.com/BestPig/BackPork/releases) | [Download `.elf`](https://github.com/BestPig/BackPork/releases/download/0.1/ps5-backpork.elf) |
+| **kstuff-ng** | `v1.02` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-02` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.02.elf) |
+| **PS5 Medic** | `v0.6.3` | System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5 | `2026-12-01` | [Source](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf) |
+| **RecompStore** | `v3.0.0` | Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools | `2026-11-30` | [Source](https://github.com/elripalda/RecompStore/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/recompstore_v3.0.0.elf) |
+| **PS5SX2 Installer** | `vk-285-355` | Installer and auto-updater payload for PS5SX2 (native Vulkan PCSX2 port for PS5) | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx2-installer_vk-285-355.elf) |
+| **PS5SX2 Helper** | `vk-285-355` | Runtime helper payload for PS5SX2 (native Vulkan PCSX2 port); pair with PS5SX2 Installer in Autoload | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx2-helper_vk-285-355.elf) |
+| **PrefBar** | `v0.3.1` | On-screen performance overlay: FPS, CPU/GPU usage, temperatures, fan speed, and memory | `2026-11-24` | [Source](https://github.com/X1NONs/PrefBar/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/prefbar_v0.3.1.elf) |
+| **PS5 Backup Center** | `v3.2.0` | Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser | `2026-11-20` | [Source](https://github.com/consolecenterstudio/ps5-backup-center/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-backup-center_v3.2.0.elf) |
+| **Tailscale** | `v0.7.5` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-11-19` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.5.elf) |
+| **elfldr** | `v0.28` | An ELF loader for jailbroken PS5s that accepts payloads on port 9021 | `2026-11-19` | [Source](https://github.com/ps5-payload-dev/elfldr/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/elfldr_v0.28.elf) |
+| **ShadowMountPlus** | `1.7beta12` | Automated background auto-mounter for PS5 game backups from internal or external storage | `2026-11-08` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/shadowmountplus_1.7beta12.elf) |
+| **PS5 Thermal Doctor** | `v0.2.3` | Background cooling health monitor comparing fan speed, temperature, and power against console baseline | `2026-11-07` | [Source](https://github.com/Jlozde/PS5-Thermal-Doctor/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-thermal-doctor_v0.2.3.elf) |
+| **PS5 Themes (Stop)** | `v1.80` | Cleanly stops the PS5 Themes overlay daemon and restores the stock PS5 home screen | `2026-10-30` | [Source](https://github.com/Blaze414/ps5-theme/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-theme-stop_v1.80.elf) |
+| **PS5 Themes** | `v1.80` | Custom read-only home-screen themes (backgrounds, icons, sounds, fonts, and home music) with web UI | `2026-10-30` | [Source](https://github.com/Blaze414/ps5-theme/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-theme_v1.80.elf) |
+| **PS5 Discord RPC** | `v2` | Console-native Discord Rich Presence & Voice Chat daemon with web dashboard (port 6767) | `2026-10-24` | [Source](https://github.com/itsthepoopooman/ps5-discord-rpc/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-discord-rpc_v2.elf) |
+| **nanoDNS** | `0.4` | Local DNS proxy server for PS5 | `2026-09-20` | [Source](https://github.com/drakmor/nanoDNS/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/nanodns_0.4.elf) |
+| **ps5-linux-loader** | `v2.5` | Linux payload implementing HV exploits to run a custom bootloader | `2026-09-05` | [Source](https://github.com/ps5-linux/ps5-linux-loader/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-linux-loader_v2.5.elf) |
+| **BackPork** | `0.1` | Lets you sideload system libraries into PS5 games | `2026-04-30` | [Source](https://github.com/BestPig/BackPork/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/backpork_0.1.elf) |
 
 ---
 
@@ -44,7 +44,8 @@ Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60)
 - **Mirrored Filename:** `kstuff-ng_v1.02.elf`
 - **SHA-256 Checksum:** `8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c`
 - **Source Repository:** https://github.com/EchoStretch/kstuff-ng/releases
-- **Direct Download (Mirror):** https://github.com/EchoStretch/kstuff-ng/releases/download/v1.02/kstuff.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.02.elf
+- **Upstream Release Asset:** https://github.com/EchoStretch/kstuff-ng/releases/download/v1.02/kstuff.elf
 
 ### Loaders
 
@@ -59,7 +60,8 @@ An ELF loader for jailbroken PS5s that accepts payloads on port 9021
 - **Mirrored Filename:** `elfldr_v0.28.elf`
 - **SHA-256 Checksum:** `66968bae6159d8fb06125fcd43fb99cf64d6bfdf730c70f37a6f5d056ff63458`
 - **Source Repository:** https://github.com/ps5-payload-dev/elfldr/releases
-- **Direct Download (Mirror):** https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/elfldr_v0.28.elf
+- **Upstream Release Asset:** https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf
 
 #### ps5-linux-loader (`v2.5`)
 
@@ -72,7 +74,8 @@ Linux payload implementing HV exploits to run a custom bootloader
 - **Mirrored Filename:** `ps5-linux-loader_v2.5.elf`
 - **SHA-256 Checksum:** `9fc48733077145d1d204a4c9cdb879baaab1e711a604dd73af0dd4a807d6bc49`
 - **Source Repository:** https://github.com/ps5-linux/ps5-linux-loader/releases
-- **Direct Download (Mirror):** https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-linux-loader_v2.5.elf
+- **Upstream Release Asset:** https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf
 
 ### Games
 
@@ -87,7 +90,8 @@ Homebrew app store for jailbroken PS5: installs and updates recompiled game port
 - **Mirrored Filename:** `recompstore_v3.0.0.elf`
 - **SHA-256 Checksum:** `daa791f5cec0db4f259f30f5d8f951619deaf029acf5a656c1786d8427b35345`
 - **Source Repository:** https://github.com/elripalda/RecompStore/releases
-- **Direct Download (Mirror):** https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/recompstore_v3.0.0.elf
+- **Upstream Release Asset:** https://github.com/elripalda/RecompStore/releases/download/v3.0.0/RecompStore-Installer.elf
 
 #### PS5SX2 Installer (`vk-285-355`)
 
@@ -100,7 +104,8 @@ Installer and auto-updater payload for PS5SX2 (native Vulkan PCSX2 port for PS5)
 - **Mirrored Filename:** `ps5sx2-installer_vk-285-355.elf`
 - **SHA-256 Checksum:** `efdec4f8d968ef4a7c1880e75d26b96d212a042a6c208de46f0a859609f6224c`
 - **Source Repository:** https://github.com/Swordpdf/PS5SX2/releases
-- **Direct Download (Mirror):** https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx2-installer_vk-285-355.elf
+- **Upstream Release Asset:** https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf
 
 #### PS5SX2 Helper (`vk-285-355`)
 
@@ -113,7 +118,8 @@ Runtime helper payload for PS5SX2 (native Vulkan PCSX2 port); pair with PS5SX2 I
 - **Mirrored Filename:** `ps5sx2-helper_vk-285-355.elf`
 - **SHA-256 Checksum:** `ae833a6d11002dab008a04c217f24e73cec8327101eab87d5e7bd67876e428f8`
 - **Source Repository:** https://github.com/Swordpdf/PS5SX2/releases
-- **Direct Download (Mirror):** https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SXHelper.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx2-helper_vk-285-355.elf
+- **Upstream Release Asset:** https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SXHelper.elf
 
 #### ShadowMountPlus (`1.7beta12`)
 
@@ -126,7 +132,8 @@ Automated background auto-mounter for PS5 game backups from internal or external
 - **Mirrored Filename:** `shadowmountplus_1.7beta12.elf`
 - **SHA-256 Checksum:** `8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd`
 - **Source Repository:** https://github.com/drakmor/ShadowMountPlus/releases
-- **Direct Download (Mirror):** https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/shadowmountplus.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/shadowmountplus_1.7beta12.elf
+- **Upstream Release Asset:** https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/shadowmountplus.elf
 
 #### BackPork (`0.1`)
 
@@ -139,7 +146,8 @@ Lets you sideload system libraries into PS5 games
 - **Mirrored Filename:** `backpork_0.1.elf`
 - **SHA-256 Checksum:** `d74e4cd119b2bb1fd423f2f5b1c9a7f096b3e588c753af1ab48b983d56216a52`
 - **Source Repository:** https://github.com/BestPig/BackPork/releases
-- **Direct Download (Mirror):** https://github.com/BestPig/BackPork/releases/download/0.1/ps5-backpork.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/backpork_0.1.elf
+- **Upstream Release Asset:** https://github.com/BestPig/BackPork/releases/download/0.1/ps5-backpork.elf
 
 ### Networking & Servers
 
@@ -154,7 +162,8 @@ Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Pl
 - **Mirrored Filename:** `ps5-tailscale_v0.7.5.elf`
 - **SHA-256 Checksum:** `4a3ee8758115d16875eecc8b89443746097f55362e9fef2fae9c6392814efb5e`
 - **Source Repository:** https://github.com/holdmysocks/ps5-tailscale/releases
-- **Direct Download (Mirror):** https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.5.elf
+- **Upstream Release Asset:** https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf
 
 #### PS5 Discord RPC (`v2`)
 
@@ -167,7 +176,8 @@ Console-native Discord Rich Presence & Voice Chat daemon with web dashboard (por
 - **Mirrored Filename:** `ps5-discord-rpc_v2.elf`
 - **SHA-256 Checksum:** `b87c047ea9de977ff6aed1a2fbd8c06a7ca753f8db5b21d8c7a181bf853117c4`
 - **Source Repository:** https://github.com/itsthepoopooman/ps5-discord-rpc/releases
-- **Direct Download (Mirror):** https://github.com/itsthepoopooman/ps5-discord-rpc/releases/download/v2/discord_rpc.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-discord-rpc_v2.elf
+- **Upstream Release Asset:** https://github.com/itsthepoopooman/ps5-discord-rpc/releases/download/v2/discord_rpc.elf
 
 #### nanoDNS (`0.4`)
 
@@ -180,7 +190,8 @@ Local DNS proxy server for PS5
 - **Mirrored Filename:** `nanodns_0.4.elf`
 - **SHA-256 Checksum:** `fcfb7d47c3b295560ea1603dc015f7c4950353ef0faca16428bd425680ef1fc5`
 - **Source Repository:** https://github.com/drakmor/nanoDNS/releases
-- **Direct Download (Mirror):** https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/nanodns_0.4.elf
+- **Upstream Release Asset:** https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf
 
 ### Files & Saves
 
@@ -195,7 +206,8 @@ Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s,
 - **Mirrored Filename:** `ps5-backup-center_v3.2.0.elf`
 - **SHA-256 Checksum:** `390fcc5c75aecf96ccf8e20aa0c39adb03a55c2a6341cdda1f35b243f07b9d2a`
 - **Source Repository:** https://github.com/consolecenterstudio/ps5-backup-center/releases
-- **Direct Download (Mirror):** https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/ps5-backup-center-3.2.0-engine.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-backup-center_v3.2.0.elf
+- **Upstream Release Asset:** https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/ps5-backup-center-3.2.0-engine.elf
 
 ### Monitoring & Debugging
 
@@ -210,7 +222,8 @@ System check-up, plain-language diagnosis, and safe repair app with backup and u
 - **Mirrored Filename:** `ps5-medic_v0.6.3.elf`
 - **SHA-256 Checksum:** `8cb79439744606785a0100f4c4bdef15818bd88d806dee4ad132d97664b19fa4`
 - **Source Repository:** https://github.com/strongt1me/ps5-medic-ui-tool/releases
-- **Direct Download (Mirror):** https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.6.3/ps5medic-launcher.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf
+- **Upstream Release Asset:** https://github.com/strongt1me/ps5-medic-ui-tool/releases/download/v0.6.3/ps5medic-launcher.elf
 
 #### PrefBar (`v0.3.1`)
 
@@ -223,7 +236,8 @@ On-screen performance overlay: FPS, CPU/GPU usage, temperatures, fan speed, and 
 - **Mirrored Filename:** `prefbar_v0.3.1.elf`
 - **SHA-256 Checksum:** `b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134`
 - **Source Repository:** https://github.com/X1NONs/PrefBar/releases
-- **Direct Download (Mirror):** https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/prefbar_v0.3.1.elf
+- **Upstream Release Asset:** https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf
 
 #### PS5 Thermal Doctor (`v0.2.3`)
 
@@ -236,7 +250,8 @@ Background cooling health monitor comparing fan speed, temperature, and power ag
 - **Mirrored Filename:** `ps5-thermal-doctor_v0.2.3.elf`
 - **SHA-256 Checksum:** `85515c794acd32258fcfbeeef55519043f9834fce048497b957a4a6697616210`
 - **Source Repository:** https://github.com/Jlozde/PS5-Thermal-Doctor/releases
-- **Direct Download (Mirror):** https://github.com/Jlozde/PS5-Thermal-Doctor/releases/download/v0.2.3/ps5-thermal-doctor.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-thermal-doctor_v0.2.3.elf
+- **Upstream Release Asset:** https://github.com/Jlozde/PS5-Thermal-Doctor/releases/download/v0.2.3/ps5-thermal-doctor.elf
 
 ### Utilities & Tools
 
@@ -251,7 +266,8 @@ Cleanly stops the PS5 Themes overlay daemon and restores the stock PS5 home scre
 - **Mirrored Filename:** `ps5-theme-stop_v1.80.elf`
 - **SHA-256 Checksum:** `90a1ee926eba4277e1ed2827191151872e4d113de0c566614db51d1b4506230c`
 - **Source Repository:** https://github.com/Blaze414/ps5-theme/releases
-- **Direct Download (Mirror):** https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme-stop.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-theme-stop_v1.80.elf
+- **Upstream Release Asset:** https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme-stop.elf
 
 #### PS5 Themes (`v1.80`)
 
@@ -264,4 +280,5 @@ Custom read-only home-screen themes (backgrounds, icons, sounds, fonts, and home
 - **Mirrored Filename:** `ps5-theme_v1.80.elf`
 - **SHA-256 Checksum:** `e27473f0f5d3a9c544ed075f3f0a0e831377e0ab5e6316dce81ad732a99c04eb`
 - **Source Repository:** https://github.com/Blaze414/ps5-theme/releases
-- **Direct Download (Mirror):** https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-theme_v1.80.elf
+- **Upstream Release Asset:** https://github.com/Blaze414/ps5-theme/releases/download/v1.80/ps5-theme.elf
