@@ -519,10 +519,12 @@ def render_index_html(
     catalog_name: str,
     entries: list[dict[str, Any]],
     catalog_url: str,
+    icons: dict[str, str] | None = None,
 ) -> str:
     escaped_title = html.escape(catalog_name)
     escaped_url = html.escape(catalog_url)
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    icons_map = icons or {}
 
     rows_html: list[str] = []
     for item in entries:
@@ -539,14 +541,25 @@ def render_index_html(
         src_link = (
             f'<a href="{src_url}" target="_blank" rel="noopener">Upstream</a> · ' if src_url else ""
         )
+        icon_uri = icons_map.get(item.get("icon_key", ""), "")
+        icon_html = (
+            f'<img class="payload-icon" src="{html.escape(icon_uri)}" alt="" loading="lazy">'
+            if icon_uri
+            else '<div class="payload-icon placeholder"></div>'
+        )
 
         rows_html.append(
             f"""
             <tr>
               <td>
-                <div class="payload-name">{name}</div>
-                <div class="payload-id">id: <code>{pid}</code></div>
-                {f'<div class="payload-desc">{desc}</div>' if desc else ''}
+                <div class="payload-cell">
+                  {icon_html}
+                  <div>
+                    <div class="payload-name">{name}</div>
+                    <div class="payload-id">id: <code>{pid}</code></div>
+                    {f'<div class="payload-desc">{desc}</div>' if desc else ''}
+                  </div>
+                </div>
               </td>
               <td><span class="badge">{cat}</span></td>
               <td><code>{ver}</code></td>
@@ -655,6 +668,8 @@ def render_index_html(
     table {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }}
     th, td {{ text-align: left; padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }}
     th {{ color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }}
+    .payload-cell {{ display: flex; align-items: flex-start; gap: 0.75rem; }}
+    .payload-icon {{ width: 40px; height: 40px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #080c14; border: 1px solid var(--border); }}
     .payload-name {{ font-weight: 600; }}
     .payload-id {{ font-size: 0.78rem; color: var(--muted); }}
     .payload-desc {{ font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }}
@@ -756,7 +771,7 @@ def build_pages_site(
     catalog_url = compute_pages_catalog_url(owner, repo)
     atomic_write_text(
         site_dir / "index.html",
-        render_index_html(catalog_name=catalog_name, entries=entries, catalog_url=catalog_url),
+        render_index_html(catalog_name=catalog_name, entries=entries, catalog_url=catalog_url, icons=icons),
     )
     atomic_write_text(site_dir / ".nojekyll", "")
     return site_dir
