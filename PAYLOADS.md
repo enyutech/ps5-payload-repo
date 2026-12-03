@@ -9,7 +9,8 @@
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ps5upload** | `v13.0.19` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-02` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.0.19.elf) |
+| **ps5upload** | `v13.0.22` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-03` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.0.22.elf) |
+| **Tailscale** | `v0.7.6` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-12-02` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.6.elf) |
 | **kstuff-ng** | `v1.02` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-02` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.02.elf) |
 | **PS5 Medic** | `v0.6.3` | System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5 | `2026-12-01` | [Source](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf) |
 | **RecompStore** | `v3.0.0` | Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools | `2026-11-30` | [Source](https://github.com/elripalda/RecompStore/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/recompstore_v3.0.0.elf) |
@@ -17,7 +18,6 @@
 | **PS5SX2 Helper** | `vk-285-355` | Runtime helper payload for PS5SX2 (native Vulkan PCSX2 port); pair with PS5SX2 Installer in Autoload | `2026-11-29` | [Source](https://github.com/Swordpdf/PS5SX2/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx2-helper_vk-285-355.elf) |
 | **PrefBar** | `v0.3.1` | On-screen performance overlay: FPS, CPU/GPU usage, temperatures, fan speed, and memory | `2026-11-24` | [Source](https://github.com/X1NONs/PrefBar/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/prefbar_v0.3.1.elf) |
 | **PS5 Backup Center** | `v3.2.0` | Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser | `2026-11-20` | [Source](https://github.com/consolecenterstudio/ps5-backup-center/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-backup-center_v3.2.0.elf) |
-| **Tailscale** | `v0.7.5` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-11-19` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.5.elf) |
 | **elfldr** | `v0.28` | An ELF loader for jailbroken PS5s that accepts payloads on port 9021 | `2026-11-19` | [Source](https://github.com/ps5-payload-dev/elfldr/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/elfldr_v0.28.elf) |
 | **ShadowMountPlus** | `1.7beta12` | Automated background auto-mounter for PS5 game backups from internal or external storage | `2026-11-08` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/shadowmountplus_1.7beta12.elf) |
 | **PS5 Thermal Doctor** | `v0.2.3` | Background cooling health monitor comparing fan speed, temperature, and power against console baseline | `2026-11-07` | [Source](https://github.com/Jlozde/PS5-Thermal-Doctor/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-thermal-doctor_v0.2.3.elf) |
@@ -152,33 +152,33 @@ Lets you sideload system libraries into PS5 games
 
 ### Networking & Servers
 
-#### ps5upload (`v13.0.19`)
+#### ps5upload (`v13.0.22`)
 
 Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)
 
 - **Payload ID:** `ps5upload`
 - **Author:** `phantomptr`
-- **Version:** `v13.0.19`
-- **Last Updated:** `2026-12-02`
-- **Mirrored Filename:** `ps5upload_v13.0.19.elf`
-- **SHA-256 Checksum:** `8d36bc44c8c3b2306f7fea18c3ff2ef8579d1dfe2ed907cf134cac63b27ca7e4`
+- **Version:** `v13.0.22`
+- **Last Updated:** `2026-12-03`
+- **Mirrored Filename:** `ps5upload_v13.0.22.elf`
+- **SHA-256 Checksum:** `834b5c2d94eca9d38857a42d5d869de43b77f940e3672df3e2846af3f9642e99`
 - **Source Repository:** https://github.com/phantomptr/ps5upload/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.0.19.elf
-- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.0.19/ps5upload-13.0.19.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.0.22.elf
+- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.0.22/ps5upload-13.0.22.elf
 
-#### Tailscale (`v0.7.5`)
+#### Tailscale (`v0.7.6`)
 
 Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine
 
 - **Payload ID:** `ps5-tailscale`
 - **Author:** `holdmysocks`
-- **Version:** `v0.7.5`
-- **Last Updated:** `2026-11-19`
-- **Mirrored Filename:** `ps5-tailscale_v0.7.5.elf`
-- **SHA-256 Checksum:** `4a3ee8758115d16875eecc8b89443746097f55362e9fef2fae9c6392814efb5e`
+- **Version:** `v0.7.6`
+- **Last Updated:** `2026-12-02`
+- **Mirrored Filename:** `ps5-tailscale_v0.7.6.elf`
+- **SHA-256 Checksum:** `00bfee616f4969ed8dbbb456c43111a3ceac4929148da42130498dbe3de1f66a`
 - **Source Repository:** https://github.com/holdmysocks/ps5-tailscale/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.5.elf
-- **Upstream Release Asset:** https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.5/tailscale-0.7.5.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.6.elf
+- **Upstream Release Asset:** https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.6/tailscale-0.7.6.elf
 
 #### PS5 Discord RPC (`v2`)
 
