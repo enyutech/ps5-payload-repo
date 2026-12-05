@@ -9,8 +9,8 @@
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ps5upload** | `v13.1.2` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-04` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.2.elf) |
-| **kstuff-ng** | `v1.03` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-03` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.03.elf) |
+| **ps5upload** | `v13.1.3` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-04` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.3.elf) |
+| **kstuff-ng** | `v1.04` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-04` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.04.elf) |
 | **Tailscale** | `v0.7.6` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-12-02` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.6.elf) |
 | **PS5 Medic** | `v0.6.3` | System check-up, plain-language diagnosis, and safe repair app with backup and undo for jailbroken PS5 | `2026-12-01` | [Source](https://github.com/strongt1me/ps5-medic-ui-tool/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-medic_v0.6.3.elf) |
 | **RecompStore** | `v3.0.0` | Homebrew app store for jailbroken PS5: installs and updates recompiled game ports, emulators, apps, and tools | `2026-11-30` | [Source](https://github.com/elripalda/RecompStore/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/recompstore_v3.0.0.elf) |
@@ -34,19 +34,19 @@
 
 ### System & Jailbreak
 
-#### kstuff-ng (`v1.03`)
+#### kstuff-ng (`v1.04`)
 
 Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60)
 
 - **Payload ID:** `kstuff-ng`
 - **Author:** `EchoStretch`
-- **Version:** `v1.03`
-- **Last Updated:** `2026-12-03`
-- **Mirrored Filename:** `kstuff-ng_v1.03.elf`
-- **SHA-256 Checksum:** `f14010100ae5eff5c198f28e66cbe93e5f00c6fc3a276036025ea1e414e3c701`
+- **Version:** `v1.04`
+- **Last Updated:** `2026-12-04`
+- **Mirrored Filename:** `kstuff-ng_v1.04.elf`
+- **SHA-256 Checksum:** `e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00`
 - **Source Repository:** https://github.com/EchoStretch/kstuff-ng/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.03.elf
-- **Upstream Release Asset:** https://github.com/EchoStretch/kstuff-ng/releases/download/v1.03/kstuff.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.04.elf
+- **Upstream Release Asset:** https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf
 
 ### Loaders
 
@@ -152,19 +152,19 @@ Lets you sideload system libraries into PS5 games
 
 ### Networking & Servers
 
-#### ps5upload (`v13.1.2`)
+#### ps5upload (`v13.1.3`)
 
 Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)
 
 - **Payload ID:** `ps5upload`
 - **Author:** `phantomptr`
-- **Version:** `v13.1.2`
+- **Version:** `v13.1.3`
 - **Last Updated:** `2026-12-04`
-- **Mirrored Filename:** `ps5upload_v13.1.2.elf`
-- **SHA-256 Checksum:** `c41363867c04f2e7e0bc269085c4deb5013f086859381b13fa2eee399e3f6fcc`
+- **Mirrored Filename:** `ps5upload_v13.1.3.elf`
+- **SHA-256 Checksum:** `135174cab1633a35aa0c34811cbd2b0a3b11346cb74d31a4890eb6de22f9a53a`
 - **Source Repository:** https://github.com/phantomptr/ps5upload/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.2.elf
-- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.2/ps5upload-13.1.2.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.3.elf
+- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.3/ps5upload-13.1.3.elf
 
 #### Tailscale (`v0.7.6`)
 
