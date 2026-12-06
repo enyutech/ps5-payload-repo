@@ -85,7 +85,20 @@
       "extract_file": "PPSA99303/PS5SX3-Installer.elf",
       "category": "Games",
       "author": "Swordpdf",
-      "description": "Installer and auto-updater payload for PS5SX3 (RPCS3 PS3 emulator port for PS5)",
+      "description": "Standard build installer and auto-updater for PS5SX3 (RPCS3 PS3 emulator for PS5); run to install or switch back from the Fast build",
+      "icon_key": "b74bf841b992f4e51488ceaf016f4d8ee37737df0c0a772919d79fabfabf65dc"
+    },
+    {
+      "id": "ps5sx3-installer-fast",
+      "name": "PS5SX3 Installer (Fast)",
+      "manifest_url": "https://ps5sx3-updates.ps5sx2.workers.dev/latest-fast.json",
+      "manifest_url_field": "zip",
+      "manifest_version_field": "build",
+      "manifest_sha256_field": "sha256",
+      "extract_file": "PPSA99303/PS5SX3-Installer.elf",
+      "category": "Games",
+      "author": "Swordpdf",
+      "description": "Speed-optimized build installer and auto-updater for PS5SX3 (RPCS3 PS3 emulator for PS5), compiled for higher performance; tracks the fast update channel",
       "icon_key": "b74bf841b992f4e51488ceaf016f4d8ee37737df0c0a772919d79fabfabf65dc"
     },
     {
