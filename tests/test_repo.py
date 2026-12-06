@@ -11,6 +11,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from scripts.catalog import (
     assign_icon_data_uri,
@@ -23,6 +24,7 @@ from scripts.catalog import (
     validate_icons_map,
     validate_id,
 )
+from scripts.manage_sources import cmd_validate
 from scripts.sync_payloads import (
     extract_payload_from_archive,
     parse_git_repo_url,
@@ -236,6 +238,164 @@ class SyncAndExtractionTests(unittest.TestCase):
                 icons_path=icons_path,
                 sources_path=sources_path,
             )
+
+    def test_manifest_url_sync_and_sha256_verification(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sources_path = root / "sources.json"
+            catalog_path = root / "payloads.json"
+            catalog_v2_path = root / "payloads_v2.json"
+            icons_path = root / "icons.json"
+            readme_path = root / "README.md"
+            payloads_doc_path = root / "PAYLOADS.md"
+            site_dir = root / "site"
+            dist_dir = root / "dist"
+
+            zip_bytes_buf = io.BytesIO()
+            with zipfile.ZipFile(zip_bytes_buf, "w") as zf:
+                zf.writestr("PPSA99303/PS5SX3-Installer.elf", b"\x7fELF-installer-v1")
+                zf.writestr("PPSA99303/PS5SX3Helper.elf", b"\x7fELF-helper-v1")
+            zip_bytes = zip_bytes_buf.getvalue()
+            zip_sha256 = hashlib.sha256(zip_bytes).hexdigest()
+            elf_sha256 = hashlib.sha256(b"\x7fELF-installer-v1").hexdigest()
+
+            sources_path.write_text(
+                json.dumps(
+                    {
+                        "catalog_name": "Test Repo",
+                        "github_repo": "alice/ps5-repo",
+                        "release_tag": "payloads-mirror",
+                        "sources": [
+                            {
+                                "id": "ps5sx3-installer",
+                                "name": "PS5SX3 Installer",
+                                "manifest_url": "https://updates.example.com/latest.json",
+                                "manifest_url_field": "zip",
+                                "manifest_version_field": "build",
+                                "manifest_sha256_field": "sha256",
+                                "extract_file": "PPSA99303/PS5SX3-Installer.elf",
+                                "category": "Games",
+                                "author": "Swordpdf",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            icons_path.write_text(json.dumps({"icons": {}}), encoding="utf-8")
+            readme_path.write_text("<!-- PAYLOADS_START -->\n<!-- PAYLOADS_END -->\n", encoding="utf-8")
+
+            manifest_payload = {
+                "build": "TB24.1",
+                "zip": "https://updates.example.com/builds/PS5SX3-TB24.1.zip",
+                "sha256": zip_sha256,
+            }
+
+            def fake_stream_download(url: str, dest: Path, timeout: int = 120) -> None:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(zip_bytes)
+
+            with (
+                mock.patch("scripts.sync_payloads.fetch_mirror_release_assets", return_value={}),
+                mock.patch("scripts.sync_payloads.http_json", return_value=manifest_payload),
+                mock.patch("scripts.sync_payloads.stream_download", side_effect=fake_stream_download) as dl_mock,
+            ):
+                res1 = sync_all(
+                    sources_path=sources_path,
+                    catalog_path=catalog_path,
+                    catalog_v2_path=catalog_v2_path,
+                    icons_path=icons_path,
+                    readme_path=readme_path,
+                    payloads_doc_path=payloads_doc_path,
+                    site_dir=site_dir,
+                    dist_dir=dist_dir,
+                )
+                self.assertEqual(dl_mock.call_count, 1)
+                self.assertEqual(len(res1["entries"]), 1)
+                entry = res1["entries"][0]
+                self.assertEqual(entry["version"], "TB24.1")
+                self.assertEqual(entry["filename"], "ps5sx3-installer_TB24.1.elf")
+                self.assertEqual(entry["checksum"], elf_sha256)
+                self.assertEqual(entry["source_direct"], manifest_payload["zip"])
+                self.assertEqual(
+                    entry["url"],
+                    "https://github.com/alice/ps5-repo/releases/download/payloads-mirror/ps5sx3-installer_TB24.1.elf",
+                )
+
+            # Second sync with unchanged build & mirror asset present must skip re-download
+            with (
+                mock.patch(
+                    "scripts.sync_payloads.fetch_mirror_release_assets",
+                    return_value={"ps5sx3-installer_TB24.1.elf": 123},
+                ),
+                mock.patch("scripts.sync_payloads.http_json", return_value=manifest_payload),
+                mock.patch("scripts.sync_payloads.stream_download", side_effect=fake_stream_download) as dl_mock2,
+            ):
+                res2 = sync_all(
+                    sources_path=sources_path,
+                    catalog_path=catalog_path,
+                    catalog_v2_path=catalog_v2_path,
+                    icons_path=icons_path,
+                    readme_path=readme_path,
+                    payloads_doc_path=payloads_doc_path,
+                    site_dir=site_dir,
+                    dist_dir=dist_dir,
+                )
+                self.assertEqual(dl_mock2.call_count, 0)
+                self.assertEqual(res2["entries"][0]["checksum"], elf_sha256)
+
+            # Archive SHA-256 mismatch on new build rejects download and preserves previous cached entry
+            bad_manifest = {
+                "build": "TB24.2",
+                "zip": "https://updates.example.com/builds/PS5SX3-TB24.2.zip",
+                "sha256": "0" * 64,
+            }
+            with (
+                mock.patch(
+                    "scripts.sync_payloads.fetch_mirror_release_assets",
+                    return_value={"ps5sx3-installer_TB24.1.elf": 123},
+                ),
+                mock.patch("scripts.sync_payloads.http_json", return_value=bad_manifest),
+                mock.patch("scripts.sync_payloads.stream_download", side_effect=fake_stream_download),
+            ):
+                res3 = sync_all(
+                    sources_path=sources_path,
+                    catalog_path=catalog_path,
+                    catalog_v2_path=catalog_v2_path,
+                    icons_path=icons_path,
+                    readme_path=readme_path,
+                    payloads_doc_path=payloads_doc_path,
+                    site_dir=site_dir,
+                    dist_dir=dist_dir,
+                )
+                self.assertEqual(len(res3["entries"]), 1)
+                self.assertEqual(res3["entries"][0]["version"], "TB24.1")
+
+    def test_manage_sources_validate_manifest_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sources_path = Path(tmp) / "sources.json"
+            sources_path.write_text(
+                json.dumps(
+                    {
+                        "sources": [
+                            {
+                                "id": "ok-manifest",
+                                "name": "OK Manifest",
+                                "manifest_url": "https://example.com/latest.json",
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(cmd_validate(sources_path), 0)
+
+            sources_path.write_text(
+                json.dumps({"sources": [{"id": "missing-url", "name": "Missing"}]}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                cmd_validate(sources_path)
 
 
 if __name__ == "__main__":

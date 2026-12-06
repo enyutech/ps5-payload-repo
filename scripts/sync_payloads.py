@@ -4,6 +4,7 @@
 Supports:
 - GitHub Releases (latest, pre-release fallback, or pinned tag; detects silent re-tags via SHA-256/updated_at)
 - Forgejo / Gitea Releases (e.g. git.etawen.dev)
+- JSON update manifests (`manifest_url`, e.g. Cloudflare Workers `latest.json`)
 - Direct .elf / .bin / .zip HTTP(S) URLs
 - Automatic .zip and .tar.gz extraction with single-ELF auto-detection or `extract_file` filter
 """
@@ -207,6 +208,49 @@ def _fetch_upstream_release_uncached(
     except Exception as exc:
         print(f"  [warn] Error listing releases for {owner}/{repo}: {exc}")
     return None
+
+
+def fetch_manifest_asset(manifest_url: str, spec: dict[str, Any]) -> dict[str, Any]:
+    """Fetch a JSON update manifest and extract download URL, version, optional SHA-256, and date."""
+    manifest = http_json(manifest_url, is_github=False)
+    if not isinstance(manifest, dict):
+        raise ValueError(f"Manifest at {manifest_url!r} did not return a JSON object")
+
+    url_field = str(spec.get("manifest_url_field") or "url")
+    version_field = str(spec.get("manifest_version_field") or "version")
+    sha256_field = str(spec.get("manifest_sha256_field") or "sha256")
+    date_field = str(spec.get("manifest_date_field") or "date")
+
+    download_url = str(manifest.get(url_field) or "").strip()
+    if not download_url.startswith(("https://", "http://")):
+        raise ValueError(
+            f"Manifest field {url_field!r} missing valid HTTP(S) URL in {manifest_url!r}: {download_url!r}"
+        )
+
+    version = str(manifest.get(version_field) or spec.get("version") or "latest").strip()
+
+    raw_sha = str(manifest.get(sha256_field) or "").strip().lower()
+    archive_sha256: str | None = None
+    if raw_sha:
+        if not re.match(r"^[0-9a-f]{64}$", raw_sha):
+            raise ValueError(
+                f"Manifest field {sha256_field!r} is not a 64-char hex SHA-256 in {manifest_url!r}: {raw_sha!r}"
+            )
+        archive_sha256 = raw_sha
+
+    raw_date = str(manifest.get(date_field) or "").strip()
+    parsed_date: str | None = None
+    if raw_date and re.match(r"^\d{4}-\d{2}-\d{2}", raw_date):
+        parsed_date = parse_iso_date(raw_date)
+
+    asset_name = Path(urllib.parse.urlparse(download_url).path).name
+    return {
+        "download_url": download_url,
+        "asset_name": asset_name,
+        "version": version,
+        "archive_sha256": archive_sha256,
+        "date": parsed_date,
+    }
 
 
 def score_release_asset(
@@ -481,9 +525,16 @@ def sync_all(
 
         source_url = (spec.get("source") or "").strip()
         direct_url = (spec.get("direct_url") or "").strip()
+        manifest_url = (spec.get("manifest_url") or "").strip()
         domain, up_owner, up_repo = parse_git_repo_url(source_url) if source_url else (None, None, None)
 
-        raw_name = (spec.get("name") or up_repo or Path(urllib.parse.urlparse(direct_url).path).stem or "payload").strip()
+        raw_name = (
+            spec.get("name")
+            or up_repo
+            or Path(urllib.parse.urlparse(direct_url).path).stem
+            or Path(urllib.parse.urlparse(manifest_url).path).stem
+            or "payload"
+        ).strip()
         pid = validate_id(spec.get("id") or payload_id(raw_name))
         prev = existing_by_id.get(pid, {})
 
@@ -498,11 +549,40 @@ def sync_all(
         new_version: str = ""
         new_date: str = ""
         upstream_sha256: str | None = None
+        manifest_sha256: str | None = None
         author = spec.get("author") or prev.get("author") or up_owner
         description = spec.get("description") or prev.get("description")
         canonical_source = source_url or prev.get("source")
 
-        if direct_url:
+        if manifest_url:
+            canonical_source = source_url or manifest_url
+            try:
+                info = fetch_manifest_asset(manifest_url, spec)
+            except Exception as exc:
+                print(f"  [warn] Could not fetch manifest {manifest_url}: {exc}; keeping previous entry if cached.")
+                if prev:
+                    next_entries.append(prev)
+                continue
+
+            download_url = info["download_url"]
+            asset_name = info["asset_name"] or f"{stem}{preferred_ext}"
+            new_version = info["version"]
+            manifest_sha256 = info["archive_sha256"]
+            if manifest_sha256 and not asset_name.lower().endswith((".zip", ".tar.gz", ".tgz")):
+                upstream_sha256 = manifest_sha256
+
+            if info["date"]:
+                new_date = info["date"]
+            elif (
+                prev
+                and prev.get("version") == new_version
+                and prev.get("source_direct") == download_url
+                and prev.get("last_update")
+            ):
+                new_date = prev["last_update"]
+            else:
+                new_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        elif direct_url:
             download_url = direct_url
             asset_name = Path(urllib.parse.urlparse(direct_url).path).name or f"{stem}{preferred_ext}"
             new_version = str(spec.get("version") or prev.get("version") or "latest")
@@ -551,7 +631,7 @@ def sync_all(
                 if meta.get("description"):
                     description = str(meta["description"]).strip()
         else:
-            print(f"  [warn] Source {pid!r} has neither valid 'source' repo URL nor 'direct_url'; skipping.")
+            print(f"  [warn] Source {pid!r} has neither valid 'source' repo URL, 'direct_url', nor 'manifest_url'; skipping.")
             continue
 
         if not download_url or not asset_name:
@@ -589,6 +669,8 @@ def sync_all(
                 updated_entry["description"] = description
             if author:
                 updated_entry["author"] = author
+            if canonical_source:
+                updated_entry["source"] = canonical_source
             if spec.get("icon_key"):
                 updated_entry["icon_key"] = spec["icon_key"]
             if spec.get("details_url"):
@@ -604,6 +686,13 @@ def sync_all(
             with tempfile.TemporaryDirectory() as tmpdir:
                 tmp_path = Path(tmpdir) / asset_name
                 stream_download(download_url, tmp_path)
+
+                if manifest_sha256:
+                    downloaded_sha = sha256_file(tmp_path)
+                    if downloaded_sha != manifest_sha256:
+                        raise ValueError(
+                            f"Downloaded SHA-256 {downloaded_sha} does not match manifest sha256 {manifest_sha256}"
+                        )
 
                 if is_archive:
                     staged_path = extract_payload_from_archive(

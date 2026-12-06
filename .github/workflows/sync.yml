@@ -77,17 +77,67 @@ jobs:
             gh release upload "$TAG" dist/payloads/* --clobber
           fi
 
-      - name: Commit updated catalog metadata & documentation
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add payloads.json payloads_v2.json icons.json README.md PAYLOADS.md
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(catalog): auto-sync upstream payloads and docs"
-            git push
-          else
-            echo "No catalog or documentation changes to commit."
-          fi
+      - name: Commit updated catalog metadata & documentation (GitHub-signed)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+
+            const trackedFiles = ['payloads.json', 'payloads_v2.json', 'icons.json', 'README.md', 'PAYLOADS.md'];
+            const additions = [];
+            const deletions = [];
+
+            for (const filePath of trackedFiles) {
+              const status = execFileSync('git', ['status', '--porcelain', '--', filePath], { encoding: 'utf8' }).trim();
+              if (!status) continue;
+              if (fs.existsSync(filePath)) {
+                additions.push({
+                  path: filePath,
+                  contents: fs.readFileSync(filePath).toString('base64'),
+                });
+              } else {
+                deletions.push({ path: filePath });
+              }
+            }
+
+            if (additions.length === 0 && deletions.length === 0) {
+              core.info('No catalog or documentation changes to commit.');
+              return;
+            }
+
+            const headOid = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+            const branchName = process.env.GITHUB_REF_NAME || context.ref.replace(/^refs\/heads\//, '') || 'main';
+            const fileChanges = { additions };
+            if (deletions.length > 0) {
+              fileChanges.deletions = deletions;
+            }
+
+            const mutation = `
+              mutation ($input: CreateCommitOnBranchInput!) {
+                createCommitOnBranch(input: $input) {
+                  commit {
+                    oid
+                    url
+                  }
+                }
+              }
+            `;
+
+            const result = await github.graphql(mutation, {
+              input: {
+                branch: {
+                  repositoryNameWithOwner: `${context.repo.owner}/${context.repo.repo}`,
+                  branchName,
+                },
+                message: {
+                  headline: 'chore(catalog): auto-sync upstream payloads and docs',
+                },
+                fileChanges,
+                expectedHeadOid: headOid,
+              },
+            });
+            core.info(`Created signed commit: ${result.createCommitOnBranch.commit.url}`);
 
       - name: Prune superseded release binaries
         if: steps.sync.outputs.staged_count != '0'

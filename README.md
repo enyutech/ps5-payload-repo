@@ -2,7 +2,7 @@
 
 Automated custom repository and binary mirror for [PS5 Payload Manager (`pldmgr`)](https://github.com/itsPLK/ps5-payload-manager).
 
-Every **3 hours** (matching `pldmgr`'s built-in 3-hour refresh cycle), GitHub Actions polls every upstream repository configured in [`sources.json`](./sources.json), downloads/extracts updated `.elf` and `.bin` payloads (including from `.zip` / `.tar.gz` archives), computes SHA-256 checksums, mirrors the binaries to a rolling GitHub Release (`payloads-mirror`), and publishes `payloads.json` to **GitHub Pages**.
+Every **3 hours** (matching `pldmgr`'s built-in 3-hour refresh cycle), GitHub Actions polls every upstream repository, JSON update manifest (`manifest_url`), or direct URL configured in [`sources.json`](./sources.json), downloads/extracts updated `.elf` and `.bin` payloads (including from `.zip` / `.tar.gz` archives), computes SHA-256 checksums, mirrors the binaries to a rolling GitHub Release (`payloads-mirror`), and publishes `payloads.json` to **GitHub Pages**.
 
 ---
 
@@ -80,6 +80,14 @@ python3 scripts/manage_sources.py add https://github.com/owner/some-payload \
 # Add a direct .elf URL (not hosted on GitHub Releases)
 python3 scripts/manage_sources.py add https://example.com/payload.elf --direct
 
+# Add a JSON update manifest source (e.g., Cloudflare Workers latest.json)
+python3 scripts/manage_sources.py add https://example.com/latest.json \
+  --manifest \
+  --manifest-url-field zip \
+  --manifest-version-field build \
+  --manifest-sha256-field sha256 \
+  --extract-file "App/Payload.elf"
+
 # List or validate configured sources
 python3 scripts/manage_sources.py list
 python3 scripts/manage_sources.py validate
@@ -92,7 +100,11 @@ python3 scripts/manage_sources.py validate
 | `id` | Auto | Permanent `[a-z0-9._-]` slot ID. Keep unchanged once published so PS5 Favorites & Autoload stay linked. |
 | `name` | Auto | Display name shown in Payload Manager. |
 | `source` | Yes* | GitHub or Forgejo/Gitea repo URL (`https://github.com/owner/repo`). |
-| `direct_url` | Yes* | Direct `.elf` / `.bin` / `.zip` URL when not using Git releases (*either `source` or `direct_url` is required). |
+| `direct_url` | Yes* | Direct `.elf` / `.bin` / `.zip` URL when not using Git releases (*one of `source`, `direct_url`, or `manifest_url` is required). |
+| `manifest_url` | Yes* | JSON update manifest URL (e.g. `latest.json`) returning version, download URL, and optional SHA-256. |
+| `manifest_url_field` | No | JSON field name in `manifest_url` containing the download URL (defaults to `"url"`). |
+| `manifest_version_field` | No | JSON field name in `manifest_url` containing the version/build string (defaults to `"version"`). |
+| `manifest_sha256_field` | No | JSON field name in `manifest_url` containing the expected archive/binary SHA-256 (defaults to `"sha256"`). |
 | `category` | No | Category badge in Payload Manager (defaults to `"Uncategorized"`). |
 | `description` | No | Custom description (auto-populated from GitHub repo description if omitted). |
 | `asset_pattern` | No | Case-insensitive regex to select a specific release asset filename. |
@@ -117,3 +129,10 @@ python3 scripts/sync_payloads.py --direct-urls
 # Build static GitHub Pages preview in ./site
 python3 scripts/sync_payloads.py --build-site-only
 ```
+
+---
+
+## Commit Signing
+
+- **Local commits:** Always sign manual commits with your hardware GPG key / YubiKey (`commit.gpgsign=true`, e.g. `git commit -S`) so changes to `sources.json`, scripts, and workflows are cryptographically verified under your identity.
+- **Automated CI sync commits:** [`.github/workflows/sync.yml`](./.github/workflows/sync.yml) creates catalog and documentation commits via GitHub's GraphQL `createCommitOnBranch` API using `GITHUB_TOKEN`, so GitHub automatically signs them and marks them **Verified** without storing any private signing keys in Actions.

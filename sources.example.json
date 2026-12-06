@@ -39,6 +39,17 @@
       "source": "https://example.com",
       "version": "rolling",
       "category": "Utilities & Tools"
+    },
+    {
+      "id": "example-json-manifest",
+      "name": "JSON Manifest Example",
+      "manifest_url": "https://example.com/latest.json",
+      "manifest_url_field": "zip",
+      "manifest_version_field": "build",
+      "manifest_sha256_field": "sha256",
+      "extract_file": "App/Payload.elf",
+      "category": "Games",
+      "author": "example-author"
     }
   ]
 }

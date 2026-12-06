@@ -32,7 +32,7 @@ def cmd_list(path: Path) -> int:
         print("  (empty — add repos with `python3 scripts/manage_sources.py add <url>`)")
         return 0
     for item in sources:
-        target = item.get("source") or item.get("direct_url") or "?"
+        target = item.get("source") or item.get("manifest_url") or item.get("direct_url") or "?"
         cat = item.get("category", "Uncategorized")
         status = "" if item.get("enabled", True) else " [disabled]"
         print(f"  - {item['id']:<24} | {cat:<22} | {target}{status}")
@@ -44,10 +44,16 @@ def cmd_add(args: argparse.Namespace, path: Path) -> int:
     sources: list[dict[str, Any]] = config["sources"]
 
     url = args.url.strip()
-    is_direct = url.lower().endswith((".elf", ".bin")) and "/releases/download/" not in url.lower()
+    is_manifest = bool(getattr(args, "manifest", False))
+    is_direct = not is_manifest and url.lower().endswith((".elf", ".bin")) and "/releases/download/" not in url.lower()
 
     domain, owner, repo = parse_git_repo_url(url)
-    if args.direct or is_direct:
+    if is_manifest:
+        if not url.startswith(("https://", "http://")):
+            print(f"Error: Manifest URL must start with http:// or https://: {url!r}", file=sys.stderr)
+            return 1
+        inferred_name = args.name or Path(urllib.parse.urlparse(url).path).stem or "payload"
+    elif args.direct or is_direct:
         inferred_name = args.name or Path(urllib.parse.urlparse(url).path).stem or "payload"
     elif domain and owner and repo:
         inferred_name = args.name or repo
@@ -66,7 +72,15 @@ def cmd_add(args: argparse.Namespace, path: Path) -> int:
         "id": pid,
         "name": inferred_name,
     }
-    if args.direct or is_direct:
+    if is_manifest:
+        entry["manifest_url"] = url
+        if getattr(args, "manifest_url_field", None):
+            entry["manifest_url_field"] = args.manifest_url_field
+        if getattr(args, "manifest_version_field", None):
+            entry["manifest_version_field"] = args.manifest_version_field
+        if getattr(args, "manifest_sha256_field", None):
+            entry["manifest_sha256_field"] = args.manifest_sha256_field
+    elif args.direct or is_direct:
         entry["direct_url"] = url
     else:
         entry["source"] = url
@@ -111,8 +125,11 @@ def cmd_validate(path: Path) -> int:
         if pid in seen:
             raise ValueError(f"Duplicate id {pid!r} at index {idx}")
         seen.add(pid)
-        if not spec.get("source") and not spec.get("direct_url"):
-            raise ValueError(f"Source {pid!r} must define 'source' or 'direct_url'")
+        if not spec.get("source") and not spec.get("direct_url") and not spec.get("manifest_url"):
+            raise ValueError(f"Source {pid!r} must define 'source', 'direct_url', or 'manifest_url'")
+        manifest_url = spec.get("manifest_url")
+        if manifest_url is not None and not str(manifest_url).strip().startswith(("https://", "http://")):
+            raise ValueError(f"Source {pid!r} 'manifest_url' must start with http:// or https://")
     print(f"{path.name} is valid ({len(seen)} source(s)).")
     return 0
 
@@ -138,6 +155,10 @@ def main() -> int:
     add_p.add_argument("--preferred-ext", choices=[".elf", ".bin"], help="Preferred binary extension")
     add_p.add_argument("--include-prereleases", action="store_true", help="Include pre-release tags")
     add_p.add_argument("--direct", action="store_true", help="Treat URL as a direct binary link")
+    add_p.add_argument("--manifest", action="store_true", help="Treat URL as a JSON update manifest")
+    add_p.add_argument("--manifest-url-field", help="JSON field containing the download URL in the manifest")
+    add_p.add_argument("--manifest-version-field", help="JSON field containing the version/build in the manifest")
+    add_p.add_argument("--manifest-sha256-field", help="JSON field containing the SHA-256 hash in the manifest")
 
     rm_p = sub.add_parser("remove", help="Remove a source by its id", parents=[common])
     rm_p.add_argument("id", help="Payload source id to remove")
