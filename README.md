@@ -138,3 +138,32 @@ python3 scripts/sync_payloads.py --build-site-only
 
 - **Local commits:** Always sign manual commits with your hardware GPG key / YubiKey (`commit.gpgsign=true`, e.g. `git commit -S`) so changes to `sources.json`, scripts, and workflows are cryptographically verified under your identity.
 - **Automated CI sync commits:** [`.github/workflows/sync.yml`](./.github/workflows/sync.yml) creates catalog and documentation commits via GitHub's GraphQL `createCommitOnBranch` API using `GITHUB_TOKEN`, so GitHub automatically signs them and marks them **Verified** without storing any private signing keys in Actions.
+
+---
+
+## Versioning & Releases (SemVer 2.0.0)
+
+Repository software releases follow [Semantic Versioning 2.0.0](https://semver.org/) starting from `v0.0.1`, tracked in [`VERSION`](./VERSION) and [`CHANGELOG.md`](./CHANGELOG.md):
+
+- **`MAJOR` (`X.0.0`)** — Breaking changes to catalog schema, CLI/workflow behavior, or source config (`BREAKING CHANGE:` / `feat!:` — resets minor & patch to `0`).
+- **`MINOR` (`0.Y.0`)** — New backwards-compatible features or new payload integrations (`feat:` — resets patch to `0`).
+- **`PATCH` (`0.0.Z`)** — Bug fixes, documentation updates, or internal maintenance (`fix:`, `docs:`, `chore:` — automated `chore(catalog): auto-sync` updates do **not** trigger repository releases).
+- **`payloads-mirror` tag** — Remains the dedicated rolling binary mirror (`--latest=false`) used by `payloads.json` URLs.
+
+### Cutting a New Signed Release
+
+```bash
+# 1. Preview the recommended SemVer bump from commits since the latest vX.Y.Z tag
+python3 scripts/release.py next
+
+# 2. Update VERSION and prepend a new section to CHANGELOG.md (review/edit notes as needed)
+python3 scripts/release.py prepare
+
+# 3. Commit with your YubiKey, create a GPG-signed annotated tag, and push
+git add VERSION CHANGELOG.md
+git commit -S -m "chore(release): prepare vX.Y.Z"
+python3 scripts/release.py tag X.Y.Z
+git push origin main --follow-tags
+```
+
+Pushing a `vX.Y.Z` tag triggers [`.github/workflows/release.yml`](./.github/workflows/release.yml), which validates tests and `VERSION`, extracts the matching section from [`CHANGELOG.md`](./CHANGELOG.md), and publishes the GitHub Release.

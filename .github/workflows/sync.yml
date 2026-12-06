@@ -70,8 +70,9 @@ jobs:
           TAG="${{ steps.sync.outputs.release_tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || \
             gh release create "$TAG" \
+              --latest=false \
               --title "PS5 Payloads Mirror" \
-              --notes "Automated rolling mirror of PS5 payload binaries for PS5 Payload Manager (pldmgr)."
+              --notes "Automated rolling mirror of PS5 payload binaries for PS5 Payload Manager (pldmgr). Repository software releases follow SemVer 2.0.0 (v0.0.1+)."
 
           if [ -d "dist/payloads" ] && [ "$(ls -A dist/payloads)" ]; then
             gh release upload "$TAG" dist/payloads/* --clobber

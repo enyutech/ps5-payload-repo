@@ -1,0 +1,90 @@
+name: Publish SemVer Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing SemVer git tag to publish (e.g. v0.4.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tagged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate SemVer 2.0.0 tag and VERSION
+        env:
+          TARGET_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.release import parse_semver
+
+          raw_tag = os.environ["TARGET_TAG"].strip()
+          if not raw_tag.startswith("v"):
+              raise SystemExit(f"Release tag must start with 'v': {raw_tag!r}")
+          tag_ver = parse_semver(raw_tag)
+
+          version_file = Path("VERSION")
+          if version_file.exists():
+              file_ver = parse_semver(version_file.read_text(encoding="utf-8"))
+              if (file_ver.major, file_ver.minor, file_ver.patch, file_ver.prerelease) != (
+                  tag_ver.major, tag_ver.minor, tag_ver.patch, tag_ver.prerelease
+              ):
+                  raise SystemExit(
+                      f"Tag {raw_tag} does not match VERSION file {file_ver.format()}"
+                  )
+          print(f"Validated SemVer 2.0.0 tag: {tag_ver.format(with_v=True)}")
+          PY
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          PRERELEASE_FLAG=""
+          LATEST_FLAG="--latest"
+          if [[ "$TARGET_TAG" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+            LATEST_FLAG="--latest=false"
+          fi
+
+          NOTES_ARGS=(--generate-notes)
+          if python3 scripts/release.py notes "$TARGET_TAG" > release-notes.md 2>/dev/null; then
+            NOTES_ARGS=(--notes-file release-notes.md)
+          fi
+
+          if gh release view "$TARGET_TAG" >/dev/null 2>&1; then
+            gh release edit "$TARGET_TAG" \
+              --title "$TARGET_TAG" \
+              "${NOTES_ARGS[@]}" \
+              $PRERELEASE_FLAG \
+              $LATEST_FLAG
+          else
+            gh release create "$TARGET_TAG" \
+              --title "$TARGET_TAG" \
+              "${NOTES_ARGS[@]}" \
+              $PRERELEASE_FLAG \
+              $LATEST_FLAG
+          fi

@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to this repository are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) starting at `0.0.1`.
+Automated catalog sync commits (`chore(catalog): auto-sync ...`) update mirrored payload data on the rolling `payloads-mirror` release and do not create new repository releases.
+
+## [0.4.0] - 2026-12-06
+
+### Added
+- SemVer 2.0.0 versioning and release tooling (`VERSION`, `CHANGELOG.md`, and `scripts/release.py` with `next`, `notes`, `prepare`, and GPG-signed `tag` subcommands).
+- Automated GitHub Release workflow (`.github/workflows/release.yml`) triggered by SemVer tags (`vX.Y.Z`) that validates tests and `VERSION`, extracts release notes from `CHANGELOG.md`, and publishes releases.
+- Unit tests (`ReleaseSemverTests`) covering SemVer parsing, bump/reset rules, commit classification, and changelog extraction.
+
+### Changed
+- Updated `.github/workflows/sync.yml` to create the rolling `payloads-mirror` binary release with `--latest=false` so it never overrides SemVer `Latest` releases.
+- Documented SemVer 2.0.0 release management in `README.md`.
+
+## [0.3.0] - 2026-12-06
+
+### Added
+- `PS5SX3 Installer (Fast)` (`ps5sx3-installer-fast`) tracking `https://ps5sx3-updates.ps5sx2.workers.dev/latest-fast.json`.
+
+### Changed
+- Clarified descriptions between the standard `PS5SX3 Installer` and speed-optimized `PS5SX3 Installer (Fast)` channels in `sources.json`.
+
+## [0.2.0] - 2026-12-06
+
+### Added
+- Generic JSON update manifest support (`manifest_url`) in `scripts/sync_payloads.py` and `scripts/manage_sources.py`, with configurable URL, version, date, and SHA-256 field mappings plus archive checksum verification.
+- `PS5SX3 Installer` (`ps5sx3-installer`) tracking `https://ps5sx3-updates.ps5sx2.workers.dev/latest.json` with its official `icon0.png` icon.
+- GitHub-signed automated CI catalog commits in `.github/workflows/sync.yml` using GitHub's GraphQL `createCommitOnBranch` mutation so automated updates are marked Verified.
+- Unit tests for `manifest_url` syncing, unchanged skip handling, SHA-256 mismatch rejection, and source validation.
+
+## [0.1.0] - 2026-12-02
+
+### Added
+- Official payload icon fetcher and PS5 WebKit-safe compressor (`scripts/icon_helper.py`), plus official icons in `icons.json`.
+- `ps5upload` payload source and `Enyutech Curated Payloads` catalog title.
+
+### Changed
+- Enhanced `scripts/catalog.py` icon and catalog metadata handling.
+
+## [0.0.1] - 2026-12-02
+
+### Added
+- Initial PS5 Payload Manager (`pldmgr`) automated mirror repository, catalog schema validator (`scripts/catalog.py`), upstream release/archive syncer (`scripts/sync_payloads.py`), source CLI (`scripts/manage_sources.py`), GitHub Actions sync & Pages deployment (`.github/workflows/sync.yml`), unit tests (`tests/test_repo.py`), and documentation (`README.md`, `PAYLOADS.md`).

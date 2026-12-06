@@ -25,6 +25,14 @@ from scripts.catalog import (
     validate_id,
 )
 from scripts.manage_sources import cmd_validate
+from scripts.release import (
+    CHANGELOG_FILE,
+    SemVer,
+    classify_commit,
+    determine_bump,
+    extract_changelog_section,
+    parse_semver,
+)
 from scripts.sync_payloads import (
     extract_payload_from_archive,
     parse_git_repo_url,
@@ -396,6 +404,67 @@ class SyncAndExtractionTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 cmd_validate(sources_path)
+
+
+class ReleaseSemverTests(unittest.TestCase):
+    def test_parse_semver_valid_and_invalid(self) -> None:
+        v = parse_semver("v0.0.1")
+        self.assertEqual((v.major, v.minor, v.patch), (0, 0, 1))
+        self.assertEqual(v.format(), "0.0.1")
+        self.assertEqual(v.format(with_v=True), "v0.0.1")
+
+        pre = parse_semver("1.2.3-rc.1+build.42")
+        self.assertEqual(pre.prerelease, "rc.1")
+        self.assertEqual(pre.build, "build.42")
+        self.assertEqual(pre.format(), "1.2.3-rc.1+build.42")
+
+        for bad in ("01.0.0", "1.0", "v1.2.3.4", "latest", ""):
+            with self.assertRaises(ValueError):
+                parse_semver(bad)
+
+    def test_semver_bump_resets_lower_components(self) -> None:
+        v = SemVer(0, 0, 1)
+        v = v.bump("minor")
+        self.assertEqual(v.format(), "0.1.0")
+        v = v.bump("minor")
+        self.assertEqual(v.format(), "0.2.0")
+        v = v.bump("patch")
+        self.assertEqual(v.format(), "0.2.1")
+        v = v.bump("major")
+        self.assertEqual(v.format(), "1.0.0")
+
+    def test_commit_classification_and_bump_precedence(self) -> None:
+        self.assertIsNone(classify_commit("chore(catalog): auto-sync upstream payloads and docs"))
+        self.assertEqual(classify_commit("fix: handle timeout"), "patch")
+        self.assertEqual(classify_commit("docs: update README"), "patch")
+        self.assertEqual(classify_commit("feat(sync): add manifest_url"), "minor")
+        self.assertEqual(classify_commit("feat!: drop v1 schema"), "major")
+        self.assertEqual(classify_commit("refactor: change format", "BREAKING CHANGE: removed field"), "major")
+
+        self.assertIsNone(
+            determine_bump([("chore(catalog): auto-sync upstream payloads and docs", "")])
+        )
+        self.assertEqual(
+            determine_bump([
+                ("chore(catalog): auto-sync upstream payloads and docs", ""),
+                ("fix: edge case", ""),
+                ("feat: new source", ""),
+            ]),
+            "minor",
+        )
+        self.assertEqual(
+            determine_bump([
+                ("feat: new source", ""),
+                ("refactor!: rename config", ""),
+            ]),
+            "major",
+        )
+
+    def test_changelog_sections_present_for_all_releases(self) -> None:
+        changelog = CHANGELOG_FILE.read_text(encoding="utf-8")
+        for ver in ("0.0.1", "0.1.0", "0.2.0", "0.3.0", "0.4.0"):
+            section = extract_changelog_section(changelog, f"v{ver}")
+            self.assertIsNotNone(section, f"Missing CHANGELOG.md section for {ver}")
 
 
 if __name__ == "__main__":
