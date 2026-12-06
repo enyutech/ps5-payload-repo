@@ -3,13 +3,14 @@
 > **Auto-generated file:** Maintained automatically by `scripts/sync_payloads.py` and `.github/workflows/sync.yml`.
 > Stays strictly in sync with [`sources.json`](./sources.json) and [`payloads.json`](./payloads.json) whenever upstream releases update or watched sources change.
 
-**Total Watched Payloads:** 18
+**Total Watched Payloads:** 19
 
 ## Summary Table
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ps5upload** | `v13.1.9` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-06` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.9.elf) |
+| **ps5upload** | `v13.1.10` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-06` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.10.elf) |
+| **PS5SX3 Installer** | `TB24.1` | Installer and auto-updater payload for PS5SX3 (RPCS3 PS3 emulator port for PS5) | `2026-12-06` | [Source](https://ps5sx3-updates.ps5sx2.workers.dev/latest.json) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx3-installer_TB24.1.elf) |
 | **PS5 Backup Center** | `v3.3.0` | Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser | `2026-12-05` | [Source](https://github.com/consolecenterstudio/ps5-backup-center/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-backup-center_v3.3.0.elf) |
 | **kstuff-ng** | `v1.04` | Next-generation kstuff payload for jailbroken PS5 consoles (FW 1.00-13.60) | `2026-12-04` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/kstuff-ng_v1.04.elf) |
 | **Tailscale** | `v0.7.6` | Tailscale for jailbroken PS5: reach your console over your tailnet for Remote Play or Moonlight/Sunshine | `2026-12-02` | [Source](https://github.com/holdmysocks/ps5-tailscale/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-tailscale_v0.7.6.elf) |
@@ -79,6 +80,20 @@ Linux payload implementing HV exploits to run a custom bootloader
 - **Upstream Release Asset:** https://github.com/ps5-linux/ps5-linux-loader/releases/download/v2.5/ps5-linux-loader.elf
 
 ### Games
+
+#### PS5SX3 Installer (`TB24.1`)
+
+Installer and auto-updater payload for PS5SX3 (RPCS3 PS3 emulator port for PS5)
+
+- **Payload ID:** `ps5sx3-installer`
+- **Author:** `Swordpdf`
+- **Version:** `TB24.1`
+- **Last Updated:** `2026-12-06`
+- **Mirrored Filename:** `ps5sx3-installer_TB24.1.elf`
+- **SHA-256 Checksum:** `906fe2373a513702e573e7d1a1ecdeb875b6e7f62366580f413db0a2415cda2c`
+- **Source Repository:** https://ps5sx3-updates.ps5sx2.workers.dev/latest.json
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx3-installer_TB24.1.elf
+- **Upstream Release Asset:** https://ps5sx3-updates.ps5sx2.workers.dev/builds/PS5SX3-TB24.1.zip
 
 #### RecompStore (`v3.0.0`)
 
@@ -152,19 +167,19 @@ Lets you sideload system libraries into PS5 games
 
 ### Networking & Servers
 
-#### ps5upload (`v13.1.9`)
+#### ps5upload (`v13.1.10`)
 
 Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)
 
 - **Payload ID:** `ps5upload`
 - **Author:** `phantomptr`
-- **Version:** `v13.1.9`
+- **Version:** `v13.1.10`
 - **Last Updated:** `2026-12-06`
-- **Mirrored Filename:** `ps5upload_v13.1.9.elf`
-- **SHA-256 Checksum:** `59c6c5c17e4e6fb69ab3df15b9f821c286627ffd89a851e0bb15c7b3ac5e51fc`
+- **Mirrored Filename:** `ps5upload_v13.1.10.elf`
+- **SHA-256 Checksum:** `6bf0789e619a249e8fdc6af278491859c63810b75bdb391ea5fa8cb622e975ed`
 - **Source Repository:** https://github.com/phantomptr/ps5upload/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.9.elf
-- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.9/ps5upload-13.1.9.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.10.elf
+- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.10/ps5upload-13.1.10.elf
 
 #### Tailscale (`v0.7.6`)
 
