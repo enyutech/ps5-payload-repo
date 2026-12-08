@@ -2,7 +2,7 @@
 
 Automated custom repository and binary mirror for [PS5 Payload Manager (`pldmgr`)](https://github.com/itsPLK/ps5-payload-manager).
 
-Every **3 hours** (matching `pldmgr`'s built-in 3-hour refresh cycle), GitHub Actions polls every upstream repository, JSON update manifest (`manifest_url`), or direct URL configured in [`sources.json`](./sources.json), downloads/extracts updated `.elf` and `.bin` payloads (including from `.zip` / `.tar.gz` archives), computes SHA-256 checksums, mirrors the binaries to a rolling GitHub Release (`payloads-mirror`), and publishes `payloads.json` to **GitHub Pages**.
+Every **hour** (at minute `:23` UTC to avoid top-of-hour scheduler congestion), GitHub Actions polls every upstream repository, JSON update manifest (`manifest_url`), or direct URL configured in [`sources.json`](./sources.json), downloads/extracts updated `.elf` and `.bin` payloads (including from `.zip` / `.tar.gz` archives), computes SHA-256 checksums, mirrors the binaries to a rolling GitHub Release (`payloads-mirror`), and publishes `payloads.json` to **GitHub Pages**.
 
 ---
 

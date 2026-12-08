@@ -2,8 +2,8 @@ name: Sync PS5 Payloads Mirror
 
 on:
   schedule:
-    # Poll upstream repositories every 3 hours (matches pldmgr's 10,800s refresh interval)
-    - cron: '0 */3 * * *'
+    # Poll upstream sources every hour at :23 UTC (off :00 to avoid GitHub Actions cron drops)
+    - cron: '23 * * * *'
   push:
     branches:
       - main

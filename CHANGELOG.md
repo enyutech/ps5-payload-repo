@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) starting at `0.0.1`.
 Automated catalog sync commits (`chore(catalog): auto-sync ...`) update mirrored payload data on the rolling `payloads-mirror` release and do not create new repository releases.
 
+## [0.4.1] - 2026-12-08
+
+### Changed
+- Changed `.github/workflows/sync.yml` cron schedule from `0 */3 * * *` (every 3 hours on `:00`) to `23 * * * *` (every hour at `:23` UTC) to reduce GitHub Actions scheduler drops and catch upstream releases faster.
+- Updated `README.md` to reflect the hourly `:23` UTC sync schedule.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added
