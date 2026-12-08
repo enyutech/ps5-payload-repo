@@ -5,16 +5,16 @@
     {
       "id": "ps5upload",
       "name": "ps5upload",
-      "filename": "ps5upload_v13.1.13.elf",
-      "url": "https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.13.elf",
-      "version": "v13.1.13",
-      "last_update": "2026-12-07",
-      "checksum": "03e8486fa9b3ad736d1553d0b5393f75dca20cdf9891d386fee8e773d7021e81",
+      "filename": "ps5upload_v13.1.15.elf",
+      "url": "https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.15.elf",
+      "version": "v13.1.15",
+      "last_update": "2026-12-08",
+      "checksum": "53c1ccb0a0c28436237c6b8daaec66325346063bd3d40244511aed45c1b42ce5",
       "category": "Networking & Servers",
       "description": "Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)",
       "author": "phantomptr",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.13/ps5upload-13.1.13.elf",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.15/ps5upload-13.1.15.elf",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {

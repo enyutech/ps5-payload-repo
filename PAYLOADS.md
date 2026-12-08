@@ -9,7 +9,7 @@
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ps5upload** | `v13.1.13` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-07` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.13.elf) |
+| **ps5upload** | `v13.1.15` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-08` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.15.elf) |
 | **PS5SX3 Installer (Fast)** | `TB24.1` | Speed-optimized build installer and auto-updater for PS5SX3 (RPCS3 PS3 emulator for PS5), compiled for higher performance; tracks the fast update channel | `2026-12-06` | [Source](https://ps5sx3-updates.ps5sx2.workers.dev/latest-fast.json) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx3-installer-fast_TB24.1.elf) |
 | **PS5SX3 Installer** | `TB24.1` | Standard build installer and auto-updater for PS5SX3 (RPCS3 PS3 emulator for PS5); run to install or switch back from the Fast build | `2026-12-06` | [Source](https://ps5sx3-updates.ps5sx2.workers.dev/latest.json) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5sx3-installer_TB24.1.elf) |
 | **PS5 Backup Center** | `v3.3.0` | Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser | `2026-12-05` | [Source](https://github.com/consolecenterstudio/ps5-backup-center/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-backup-center_v3.3.0.elf) |
@@ -182,19 +182,19 @@ Lets you sideload system libraries into PS5 games
 
 ### Networking & Servers
 
-#### ps5upload (`v13.1.13`)
+#### ps5upload (`v13.1.15`)
 
 Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)
 
 - **Payload ID:** `ps5upload`
 - **Author:** `phantomptr`
-- **Version:** `v13.1.13`
-- **Last Updated:** `2026-12-07`
-- **Mirrored Filename:** `ps5upload_v13.1.13.elf`
-- **SHA-256 Checksum:** `03e8486fa9b3ad736d1553d0b5393f75dca20cdf9891d386fee8e773d7021e81`
+- **Version:** `v13.1.15`
+- **Last Updated:** `2026-12-08`
+- **Mirrored Filename:** `ps5upload_v13.1.15.elf`
+- **SHA-256 Checksum:** `53c1ccb0a0c28436237c6b8daaec66325346063bd3d40244511aed45c1b42ce5`
 - **Source Repository:** https://github.com/phantomptr/ps5upload/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.13.elf
-- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.13/ps5upload-13.1.13.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.15.elf
+- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.15/ps5upload-13.1.15.elf
 
 #### Tailscale (`v0.7.6`)
 
