@@ -190,7 +190,6 @@ class SyncAndExtractionTests(unittest.TestCase):
             root = Path(tmp)
             sources_path = root / "sources.json"
             catalog_path = root / "payloads.json"
-            catalog_v2_path = root / "payloads_v2.json"
             icons_path = root / "icons.json"
             readme_path = root / "README.md"
             payloads_doc_path = root / "PAYLOADS.md"
@@ -216,13 +215,11 @@ class SyncAndExtractionTests(unittest.TestCase):
                 catalog_name="Test Repo",
                 icons={},
                 catalog_path=catalog_path,
-                catalog_v2_path=catalog_v2_path,
                 icons_path=icons_path,
             )
             result = sync_all(
                 sources_path=sources_path,
                 catalog_path=catalog_path,
-                catalog_v2_path=catalog_v2_path,
                 icons_path=icons_path,
                 readme_path=readme_path,
                 payloads_doc_path=payloads_doc_path,
@@ -233,7 +230,7 @@ class SyncAndExtractionTests(unittest.TestCase):
             self.assertTrue(payloads_doc_path.exists())
             self.assertIn("Total Watched Payloads:** 0", payloads_doc_path.read_text(encoding="utf-8"))
             self.assertTrue((site_dir / "payloads.json").exists())
-            self.assertTrue((site_dir / "payloads_v2.json").exists())
+            self.assertFalse((site_dir / "payloads_v2.json").exists())
             self.assertTrue((site_dir / "icons.json").exists())
             self.assertTrue((site_dir / ".nojekyll").exists())
             html_out = (site_dir / "index.html").read_text(encoding="utf-8")
@@ -252,7 +249,6 @@ class SyncAndExtractionTests(unittest.TestCase):
             root = Path(tmp)
             sources_path = root / "sources.json"
             catalog_path = root / "payloads.json"
-            catalog_v2_path = root / "payloads_v2.json"
             icons_path = root / "icons.json"
             readme_path = root / "README.md"
             payloads_doc_path = root / "PAYLOADS.md"
@@ -311,7 +307,6 @@ class SyncAndExtractionTests(unittest.TestCase):
                 res1 = sync_all(
                     sources_path=sources_path,
                     catalog_path=catalog_path,
-                    catalog_v2_path=catalog_v2_path,
                     icons_path=icons_path,
                     readme_path=readme_path,
                     payloads_doc_path=payloads_doc_path,
@@ -342,7 +337,6 @@ class SyncAndExtractionTests(unittest.TestCase):
                 res2 = sync_all(
                     sources_path=sources_path,
                     catalog_path=catalog_path,
-                    catalog_v2_path=catalog_v2_path,
                     icons_path=icons_path,
                     readme_path=readme_path,
                     payloads_doc_path=payloads_doc_path,
@@ -369,7 +363,6 @@ class SyncAndExtractionTests(unittest.TestCase):
                 res3 = sync_all(
                     sources_path=sources_path,
                     catalog_path=catalog_path,
-                    catalog_v2_path=catalog_v2_path,
                     icons_path=icons_path,
                     readme_path=readme_path,
                     payloads_doc_path=payloads_doc_path,
@@ -462,7 +455,7 @@ class ReleaseSemverTests(unittest.TestCase):
 
     def test_changelog_sections_present_for_all_releases(self) -> None:
         changelog = CHANGELOG_FILE.read_text(encoding="utf-8")
-        for ver in ("0.0.1", "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.4.1"):
+        for ver in ("0.0.1", "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.4.1", "0.5.0"):
             section = extract_changelog_section(changelog, f"v{ver}")
             self.assertIsNotNone(section, f"Missing CHANGELOG.md section for {ver}")
 

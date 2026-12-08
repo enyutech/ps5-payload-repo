@@ -22,7 +22,6 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SOURCES_FILE = ROOT_DIR / "sources.json"
 CATALOG_FILE = ROOT_DIR / "payloads.json"
-CATALOG_V2_FILE = ROOT_DIR / "payloads_v2.json"
 ICONS_FILE = ROOT_DIR / "icons.json"
 README_FILE = ROOT_DIR / "README.md"
 PAYLOADS_DOC_FILE = ROOT_DIR / "PAYLOADS.md"
@@ -353,10 +352,9 @@ def save_catalog_files(
     catalog_name: str = "PS5 Payloads",
     icons: dict[str, str] | None = None,
     catalog_path: Path = CATALOG_FILE,
-    catalog_v2_path: Path = CATALOG_V2_FILE,
     icons_path: Path = ICONS_FILE,
 ) -> list[dict[str, Any]]:
-    """Validate and atomically write icons.json, payloads.json, and payloads_v2.json."""
+    """Validate and atomically write icons.json and payloads.json."""
     validated_entries = validate_catalog_entries(entries)
     validated_icons = validate_icons_map(icons if icons is not None else load_icons(icons_path))
 
@@ -373,7 +371,6 @@ def save_catalog_files(
         raise ValueError("Catalog exceeds Payload Manager's 16 MiB manifest limit")
 
     atomic_write_json(catalog_path, doc)
-    atomic_write_json(catalog_v2_path, doc)
     return validated_entries
 
 
@@ -715,7 +712,7 @@ def render_index_html(
     </section>
 
     <footer>
-      Catalog endpoints: <a href="payloads.json">payloads.json</a> · <a href="payloads_v2.json">payloads_v2.json</a> · <a href="icons.json">icons.json</a>
+      Catalog endpoints: <a href="payloads.json">payloads.json</a> · <a href="icons.json">icons.json</a>
     </footer>
   </div>
   <script>
@@ -750,13 +747,12 @@ def build_pages_site(
         shutil.rmtree(site_dir)
     site_dir.mkdir(parents=True, exist_ok=True)
 
-    # Save v2 object wrapper to both payloads.json and payloads_v2.json, plus legacy bare array payloads_v1.json
+    # Save v2 object wrapper to payloads.json, plus legacy bare array payloads_v1.json
     save_catalog_files(
         entries=entries,
         catalog_name=catalog_name,
         icons=icons,
         catalog_path=site_dir / "payloads.json",
-        catalog_v2_path=site_dir / "payloads_v2.json",
         icons_path=site_dir / "icons.json",
     )
     legacy_entries = [{k: v for k, v in item.items() if k != "id"} for item in entries]

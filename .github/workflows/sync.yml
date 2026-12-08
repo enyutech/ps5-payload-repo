@@ -85,7 +85,7 @@ jobs:
             const fs = require('fs');
             const { execFileSync } = require('child_process');
 
-            const trackedFiles = ['payloads.json', 'payloads_v2.json', 'icons.json', 'README.md', 'PAYLOADS.md'];
+            const trackedFiles = ['payloads.json', 'icons.json', 'README.md', 'PAYLOADS.md'];
             const additions = [];
             const deletions = [];
 

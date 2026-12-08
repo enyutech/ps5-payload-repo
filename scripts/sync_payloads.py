@@ -36,7 +36,6 @@ if __package__ in (None, ""):
 
 from scripts.catalog import (
     CATALOG_FILE,
-    CATALOG_V2_FILE,
     ICONS_FILE,
     PAYLOADS_DOC_FILE,
     README_FILE,
@@ -488,7 +487,6 @@ def write_github_output(values: dict[str, str]) -> None:
 def sync_all(
     sources_path: Path = SOURCES_FILE,
     catalog_path: Path = CATALOG_FILE,
-    catalog_v2_path: Path = CATALOG_V2_FILE,
     icons_path: Path = ICONS_FILE,
     readme_path: Path = README_FILE,
     payloads_doc_path: Path = PAYLOADS_DOC_FILE,
@@ -774,7 +772,6 @@ def sync_all(
         catalog_name=catalog_name,
         icons=icons,
         catalog_path=catalog_path,
-        catalog_v2_path=catalog_v2_path,
         icons_path=icons_path,
     )
     after_json = catalog_path.read_text(encoding="utf-8")
