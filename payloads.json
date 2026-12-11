@@ -394,6 +394,21 @@
       "icon_key": "6da1119eb8276f500b9ae2579bf6c941b3b020cac3b7b8d19be90d3e84a9f934"
     },
     {
+      "id": "ps5-app-dumper",
+      "name": "PS5 App Dumper",
+      "filename": "ps5-app-dumper_v2.10.elf",
+      "url": "https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-app-dumper_v2.10.elf",
+      "version": "v2.10",
+      "last_update": "2026-10-03",
+      "checksum": "c850f1df6f2787824d6ddeeed69ce4144e00569b32135973401c2985cfb0345b",
+      "category": "Files & Saves",
+      "description": "Dumps PS5 games and apps from pfsmnt to USB storage with a web UI (port 8081), batch queue, and live progress",
+      "author": "EchoStretch",
+      "source": "https://github.com/EchoStretch/ps5-app-dumper/releases",
+      "source_direct": "https://github.com/EchoStretch/ps5-app-dumper/releases/download/v2.10/ps5-app-dumper_v2.10.elf",
+      "icon_key": "b69a68ca008cb52db49edfb38d3721590b180bd9ad19644bccfa0935d7800961"
+    },
+    {
       "id": "nanodns",
       "name": "nanoDNS",
       "filename": "nanodns_0.4.elf",
