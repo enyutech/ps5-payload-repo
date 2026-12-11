@@ -230,6 +230,15 @@
       "icon_key": "8c8475732c5d4a3dc8b3d45769f438be2c20c0930e7f47341694ad0ca118123a"
     },
     {
+      "id": "ps5-app-dumper",
+      "name": "PS5 App Dumper",
+      "source": "https://github.com/EchoStretch/ps5-app-dumper",
+      "category": "Files & Saves",
+      "asset_pattern": "^ps5-app-dumper.*\\.elf$",
+      "description": "Dumps PS5 games and apps from pfsmnt to USB storage with a web UI (port 8081), batch queue, and live progress",
+      "icon_key": "b69a68ca008cb52db49edfb38d3721590b180bd9ad19644bccfa0935d7800961"
+    },
+    {
       "id": "prefbar",
       "name": "PrefBar",
       "source": "https://github.com/X1NONs/PrefBar",
