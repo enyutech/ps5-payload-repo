@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) starting at `0.0.1`.
 Automated catalog sync commits (`chore(catalog): auto-sync ...`) update mirrored payload data on the rolling `payloads-mirror` release and do not create new repository releases.
 
+## [0.6.0] - 2026-12-11
+
+### Added
+- Added 11 payload entries across 9 new GitHub repositories in `sources.json` with official icons in `icons.json`:
+  - `NoUpdate` (`zerodayofficial/NoUpdate`)
+  - `PS Play` (`MounirHero/PS-Play`)
+  - `librespot-ps5` & `Kabuki (librespot-ps5)` (`stupiditytries/librespot-ps5`)
+  - `websrv` (`ps5-payload-dev/websrv`)
+  - `ftpsrv` (`ps5-payload-dev/ftpsrv`)
+  - `Transmission PS5` (`freefelt/Transmission-PS5`)
+  - `PS5 Web File Manager` (`owendswang/ps5-web-file-manager`)
+  - `PS5 Sync Clock` & `PS5 Sync Clock (Auto)` (`Zubastic/PS5-Sync-Clock`)
+  - `PS5 Dump Forge` (`quer3q/ps5-dump-forge`)
+
 ## [0.5.0] - 2026-12-08
 
 ### Removed

@@ -102,6 +102,44 @@
       "icon_key": "b74bf841b992f4e51488ceaf016f4d8ee37737df0c0a772919d79fabfabf65dc"
     },
     {
+      "id": "noupdate",
+      "name": "NoUpdate",
+      "source": "https://github.com/zerodayofficial/NoUpdate",
+      "category": "Games",
+      "asset_pattern": "^NoUpdate\\.elf$",
+      "description": "Removes 'Update Required' launch restrictions across installed PS5 games automatically",
+      "icon_key": "dfde01f3d9e5bcdd4588db68fe304252a73693b8839e95fb856580288e24ee46"
+    },
+    {
+      "id": "ps-play",
+      "name": "PS Play",
+      "source": "https://github.com/MounirHero/PS-Play",
+      "category": "Media",
+      "asset_pattern": "^PSPlay-.*\\.elf$",
+      "description": "All-in-one PS5 media hub with DLNA receiver/browser, Stremio client, IPTV/Live TV, and USB playback",
+      "icon_key": "c9fb4a0d1083617430bfa40f3a78976b644ee0910a4fb6d3b9156e66f0dce7ef"
+    },
+    {
+      "id": "librespot-ps5",
+      "name": "librespot-ps5",
+      "source": "https://github.com/stupiditytries/librespot-ps5",
+      "category": "Media",
+      "asset_pattern": "^librespot-ps5-.*\\.zip$",
+      "extract_file": "librespot-ps5.elf",
+      "description": "Background Spotify Connect receiver for jailbroken PS5 (load Kabuki first; requires Spotify Premium)",
+      "icon_key": "6da1119eb8276f500b9ae2579bf6c941b3b020cac3b7b8d19be90d3e84a9f934"
+    },
+    {
+      "id": "kabuki-ps5",
+      "name": "Kabuki (librespot-ps5)",
+      "source": "https://github.com/stupiditytries/librespot-ps5",
+      "category": "Media",
+      "asset_pattern": "^librespot-ps5-.*\\.zip$",
+      "extract_file": "kabuki-ps5.elf",
+      "description": "In-game music control overlay (L3 + R3) required by librespot-ps5 v2; load before librespot-ps5.elf",
+      "icon_key": "6da1119eb8276f500b9ae2579bf6c941b3b020cac3b7b8d19be90d3e84a9f934"
+    },
+    {
       "id": "ps5upload",
       "name": "ps5upload",
       "source": "https://github.com/phantomptr/ps5upload",
@@ -138,6 +176,33 @@
       "icon_key": "387c4fe438ad456bcd112eedac8fdddec2709eae319865c3f45b0cdd67d01ad6"
     },
     {
+      "id": "websrv",
+      "name": "websrv",
+      "source": "https://github.com/ps5-payload-dev/websrv",
+      "category": "Networking & Servers",
+      "asset_pattern": "^websrv-ps5\\.elf$",
+      "description": "A web server for jailbroken PS5s that accepts connections on port 8080",
+      "icon_key": "e26a527c03d4625ec7151301c5b79738ef031bb029d05a7dcded63f488caa7f4"
+    },
+    {
+      "id": "ftpsrv",
+      "name": "ftpsrv",
+      "source": "https://github.com/ps5-payload-dev/ftpsrv",
+      "category": "Networking & Servers",
+      "asset_pattern": "^ftpsrv-ps5\\.elf$",
+      "description": "An FTP server payload for jailbroken PS5s",
+      "icon_key": "7065761edeac9695ac2e858fc7f9f0f63470488f2686f3f859eb4bf29a6f674d"
+    },
+    {
+      "id": "transmission-ps5",
+      "name": "Transmission PS5",
+      "source": "https://github.com/freefelt/Transmission-PS5",
+      "category": "Networking & Servers",
+      "asset_pattern": "^Transmission-.*\\.elf$",
+      "description": "The Transmission BitTorrent client as a homebrew payload for jailbroken PS5",
+      "icon_key": "281b4b2d1011fff6cf8aa4738f3edcc837020e203aab18308fcfa746c2e1ceb4"
+    },
+    {
       "id": "ps5-backup-center",
       "name": "PS5 Backup Center",
       "source": "https://github.com/consolecenterstudio/ps5-backup-center",
@@ -145,6 +210,15 @@
       "asset_pattern": "^ps5-backup-center.*\\.elf$",
       "description": "Back up, compare, sync, and install PS5 games, saves, apps, and DLC across PS5s, USB, NAS, and browser",
       "icon_key": "e70483803eb8b915e201500661c062c23c2bd87d7036a892024ef3910484c2ba"
+    },
+    {
+      "id": "ps5-web-file-manager",
+      "name": "PS5 Web File Manager",
+      "source": "https://github.com/owendswang/ps5-web-file-manager",
+      "category": "Files & Saves",
+      "asset_pattern": "^web-file-mgr.*\\.elf$",
+      "description": "PS5 file manager with HTTP web UI (port 8888) for copying dumps, uploading/downloading files, and launching payloads",
+      "icon_key": "8c8475732c5d4a3dc8b3d45769f438be2c20c0930e7f47341694ad0ca118123a"
     },
     {
       "id": "prefbar",
@@ -190,6 +264,34 @@
       "asset_pattern": "^ps5-theme-stop\\.elf$",
       "description": "Cleanly stops the PS5 Themes overlay daemon and restores the stock PS5 home screen",
       "icon_key": "18bc4f1b60165bd7146be5d633386c2428ba11a4660174a587c1da5144ce7623"
+    },
+    {
+      "id": "ps5-sync-clock",
+      "name": "PS5 Sync Clock",
+      "source": "https://github.com/Zubastic/PS5-Sync-Clock",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^sync-clock\\.elf$",
+      "description": "Web UI (port 5915) for manual NTP system clock sync and SRTC diagnostics on PS5 consoles with dead CMOS batteries",
+      "icon_key": "7941bb0193319f0b0a6600e62da4c0a36fa28e86ba96674deb7f3a4a568e5362"
+    },
+    {
+      "id": "ps5-sync-clock-auto",
+      "name": "PS5 Sync Clock (Auto)",
+      "source": "https://github.com/Zubastic/PS5-Sync-Clock",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^sync-clock-auto\\.elf$",
+      "description": "Background daemon that automatically syncs the PS5 system clock via NTP at startup and after rest mode",
+      "icon_key": "7941bb0193319f0b0a6600e62da4c0a36fa28e86ba96674deb7f3a4a568e5362"
+    },
+    {
+      "id": "ps5-dump-forge",
+      "name": "PS5 Dump Forge",
+      "source": "https://github.com/quer3q/ps5-dump-forge",
+      "category": "Utilities & Tools",
+      "asset_pattern": "^ps5-dump-forge-.*-ps5\\.elf$",
+      "description": "Converts and edits PS5 game dumps (folders, exFAT, FPKG, archives) with a web UI on port 8095",
+      "details_url": "https://github.com/quer3q/ps5-dump-forge#readme",
+      "icon_key": "0ea6c1a0418e62e455df3e1210508dcb9e817d4ffeb1036adb3fb018ba02e8a0"
     }
   ]
 }
