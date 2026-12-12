@@ -9,7 +9,7 @@
 
 | Payload | Version | Description | Last Updated | Source | Direct Download |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ps5upload** | `v13.1.28` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-11` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.28.elf) |
+| **ps5upload** | `v13.1.30` | Fast, reliable transfers from your computer or phone to your PS5 (requires companion app) | `2026-12-11` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.30.elf) |
 | **PS5 Web File Manager** | `v1.16` | PS5 file manager with HTTP web UI (port 8888) for copying dumps, uploading/downloading files, and launching payloads | `2026-12-09` | [Source](https://github.com/owendswang/ps5-web-file-manager/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-web-file-manager_v1.16.elf) |
 | **PS5 Dump Forge** | `v0.6.3` | Converts and edits PS5 game dumps (folders, exFAT, FPKG, archives) with a web UI on port 8095 | `2026-12-09` | [Source](https://github.com/quer3q/ps5-dump-forge/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-dump-forge_v0.6.3.elf) |
 | **PS5 Sync Clock (Auto)** | `v1.0.2` | Background daemon that automatically syncs the PS5 system clock via NTP at startup and after rest mode | `2026-12-08` | [Source](https://github.com/Zubastic/PS5-Sync-Clock/releases) | [Download `.elf`](https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5-sync-clock-auto_v1.0.2.elf) |
@@ -208,19 +208,19 @@ Lets you sideload system libraries into PS5 games
 
 ### Networking & Servers
 
-#### ps5upload (`v13.1.28`)
+#### ps5upload (`v13.1.30`)
 
 Fast, reliable transfers from your computer or phone to your PS5 (requires companion app)
 
 - **Payload ID:** `ps5upload`
 - **Author:** `phantomptr`
-- **Version:** `v13.1.28`
+- **Version:** `v13.1.30`
 - **Last Updated:** `2026-12-11`
-- **Mirrored Filename:** `ps5upload_v13.1.28.elf`
-- **SHA-256 Checksum:** `78b0f39a17cc46a8b6b077a7c315cb53d0f8734239c1e910e51391c467794b75`
+- **Mirrored Filename:** `ps5upload_v13.1.30.elf`
+- **SHA-256 Checksum:** `5d2c72b9836bdceb65e86429e10a50d2b416b1f2d1fb65ae54cc04dd2451dc41`
 - **Source Repository:** https://github.com/phantomptr/ps5upload/releases
-- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.28.elf
-- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf
+- **Direct Download (Mirror):** https://github.com/enyutech/ps5-payload-repo/releases/download/payloads-mirror/ps5upload_v13.1.30.elf
+- **Upstream Release Asset:** https://github.com/phantomptr/ps5upload/releases/download/v13.1.30/ps5upload-13.1.30.elf
 
 #### Tailscale (`v0.7.6`)
 
